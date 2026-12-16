@@ -50,14 +50,14 @@
         opacity: 0.92;
       }
       50% {
-        transform: translate3d(var(--sway, 24px), 52vh, 0) rotate(var(--mid-rot, 12deg));
+        transform: translate3d(var(--sway, 10px), 52vh, 0) rotate(var(--mid-rot, 10deg));
         opacity: 0.92;
       }
       90% {
         opacity: 0.92;
       }
       100% {
-        transform: translate3d(calc(var(--sway, 24px) * -0.5), 112vh, 0) rotate(var(--end-rot, -14deg));
+        transform: translate3d(calc(var(--sway, 10px) * -0.5), 112vh, 0) rotate(var(--end-rot, -12deg));
         opacity: 0;
       }
     }
@@ -604,33 +604,65 @@
       "sticker8.jpg"
     ];
 
+    function buildShuffledStickerQueue(total) {
+      const queue = [];
+      while (queue.length < total) {
+        const batch = [...stickerFiles];
+        for (let i = batch.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [batch[i], batch[j]] = [batch[j], batch[i]];
+        }
+        // Avoid placing the exact same sticker back-to-back across batches
+        if (queue.length > 0 && queue[queue.length - 1] === batch[0] && batch.length > 1) {
+          [batch[0], batch[1]] = [batch[1], batch[0]];
+        }
+        queue.push(...batch);
+      }
+      return queue.slice(0, total);
+    }
+
     function createStickerConfetti() {
       const isMobile = window.innerWidth <= 600;
-      const count = isMobile ? 14 : 24;
+      const count = isMobile ? 10 : 18;
+      const laneWidthPct = 92 / count;
+      const stickers = buildShuffledStickerQueue(count);
+
+      // Stagger vertical positions evenly like falling snow
+      const phaseOffsets = Array.from({ length: count }, (_, idx) => {
+        const slot = (idx + 0.15 + Math.random() * 0.7) / count;
+        return slot;
+      });
+      for (let i = phaseOffsets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [phaseOffsets[i], phaseOffsets[j]] = [phaseOffsets[j], phaseOffsets[i]];
+      }
+
       confettiLayer.innerHTML = "";
 
       for (let i = 0; i < count; i++) {
         const img = document.createElement("img");
-        const src = stickerFiles[i % stickerFiles.length];
         const size = isMobile
-          ? 34 + Math.random() * 14
-          : 44 + Math.random() * 20;
-        const leftPct = Math.random() * 96;
-        const duration = 9 + Math.random() * 8;
-        const delay = -(Math.random() * duration);
-        const startRot = Math.floor(-18 + Math.random() * 12);
-        const midRot = Math.floor(-12 + Math.random() * 24);
-        const endRot = Math.floor(-18 + Math.random() * 36);
-        const sway = Math.floor((Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 24));
+          ? 34 + Math.random() * 10
+          : 44 + Math.random() * 14;
+        const laneCenterPct = 4 + (i + 0.5) * laneWidthPct;
+        const jitterPct = (Math.random() - 0.5) * laneWidthPct * 0.45;
+        const leftPct = Math.max(2, Math.min(93, laneCenterPct + jitterPct));
 
-        img.src = src;
+        const duration = 11 + Math.random() * 6;
+        const delay = -(phaseOffsets[i] * duration);
+        const startRot = Math.floor(-14 + Math.random() * 10);
+        const midRot = Math.floor(-8 + Math.random() * 16);
+        const endRot = Math.floor(-14 + Math.random() * 24);
+        const sway = Math.floor((Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 8));
+
+        img.src = stickers[i];
         img.alt = "";
         img.className = "sticker-confetti";
         img.style.width = `${size}px`;
         img.style.height = `${size}px`;
         img.style.left = `${leftPct}%`;
-        img.style.animationDuration = `${duration}s`;
-        img.style.animationDelay = `${delay}s`;
+        img.style.animationDuration = `${duration.toFixed(2)}s`;
+        img.style.animationDelay = `${delay.toFixed(2)}s`;
         img.style.setProperty("--start-rot", `${startRot}deg`);
         img.style.setProperty("--mid-rot", `${midRot}deg`);
         img.style.setProperty("--end-rot", `${endRot}deg`);
