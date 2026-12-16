@@ -19,6 +19,49 @@
       box-sizing: border-box;
     }
 
+    /* Background sticker confetti layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sticker-confetti {
+      position: absolute;
+      top: -80px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: stickerFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes stickerFall {
+      0% {
+        transform: translate3d(0, -80px, 0) rotate(var(--start-rot, -10deg));
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.92;
+      }
+      50% {
+        transform: translate3d(var(--sway, 24px), 52vh, 0) rotate(var(--mid-rot, 12deg));
+        opacity: 0.92;
+      }
+      90% {
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 24px) * -0.5), 112vh, 0) rotate(var(--end-rot, -14deg));
+        opacity: 0;
+      }
+    }
+
     @keyframes glideIn {
       0% {
         opacity: 0;
@@ -356,13 +399,13 @@
       transform: translate(-50%, -50%) scale(1.05);
     }
 
-    /* Bigger kitten photo in the top-right corner with no border */
+    /* Kitten photo in the top-right corner sized to the marked height */
     .corner-kittens {
       position: fixed;
       top: 16px;
       right: 18px;
-      width: 300px;
-      height: 230px;
+      width: 225px;
+      height: 175px;
       object-fit: cover;
       border-radius: 0;
       border: none;
@@ -371,14 +414,14 @@
       pointer-events: none;
     }
 
-    /* Smaller Christmas tree photo in the bottom-left corner */
+    /* Christmas tree photo in the bottom-left corner sized to the marked height */
     .corner-tree {
       position: fixed;
       bottom: 16px;
       left: 18px;
       width: auto;
-      max-width: 165px;
-      height: min(38vh, 295px);
+      max-width: 265px;
+      height: min(64vh, 490px);
       object-fit: contain;
       object-position: left bottom;
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
@@ -471,27 +514,29 @@
       .corner-kittens {
         top: 12px;
         right: 12px;
-        width: 165px;
-        height: 128px;
+        width: 140px;
+        height: 108px;
       }
 
       .corner-tree {
         bottom: 12px;
         left: 12px;
-        max-width: 92px;
-        height: min(22dvh, 155px);
+        max-width: 130px;
+        height: min(36dvh, 250px);
       }
 
       .audio-dock {
         bottom: 12px;
         right: 12px;
-        width: calc(100vw - 120px);
+        width: calc(100vw - 158px);
         max-width: 245px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
   <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
 
   <div class="audio-dock">
@@ -547,6 +592,57 @@
   </div>
 
   <script>
+    const confettiLayer = document.getElementById("confetti-layer");
+    const stickerFiles = [
+      "sticker1.jpg",
+      "sticker2.jpg",
+      "sticker3.jpg",
+      "sticker4.jpg",
+      "sticker5.jpg",
+      "sticker6.jpg",
+      "sticker7.jpg",
+      "sticker8.jpg"
+    ];
+
+    function createStickerConfetti() {
+      const isMobile = window.innerWidth <= 600;
+      const count = isMobile ? 14 : 24;
+      confettiLayer.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const img = document.createElement("img");
+        const src = stickerFiles[i % stickerFiles.length];
+        const size = isMobile
+          ? 34 + Math.random() * 14
+          : 44 + Math.random() * 20;
+        const leftPct = Math.random() * 96;
+        const duration = 9 + Math.random() * 8;
+        const delay = -(Math.random() * duration);
+        const startRot = Math.floor(-18 + Math.random() * 12);
+        const midRot = Math.floor(-12 + Math.random() * 24);
+        const endRot = Math.floor(-18 + Math.random() * 36);
+        const sway = Math.floor((Math.random() > 0.5 ? 1 : -1) * (16 + Math.random() * 24));
+
+        img.src = src;
+        img.alt = "";
+        img.className = "sticker-confetti";
+        img.style.width = `${size}px`;
+        img.style.height = `${size}px`;
+        img.style.left = `${leftPct}%`;
+        img.style.animationDuration = `${duration}s`;
+        img.style.animationDelay = `${delay}s`;
+        img.style.setProperty("--start-rot", `${startRot}deg`);
+        img.style.setProperty("--mid-rot", `${midRot}deg`);
+        img.style.setProperty("--end-rot", `${endRot}deg`);
+        img.style.setProperty("--sway", `${sway}px`);
+
+        confettiLayer.appendChild(img);
+      }
+    }
+
+    createStickerConfetti();
+    window.addEventListener("resize", createStickerConfetti);
+
     const openPrompt = document.getElementById("open-prompt");
     const openBtn = document.getElementById("open-btn");
     const envelope = document.getElementById("envelope");
