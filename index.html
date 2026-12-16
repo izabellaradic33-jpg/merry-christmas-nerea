@@ -6,7 +6,7 @@
   <title>Merry Christmas, Nerea!</title>
   <style>
     body {
-      background-color: #143628; /* Deep forest green */
+      background-color: #143628;
       font-family: Georgia, serif;
       display: flex;
       justify-content: center;
@@ -42,7 +42,6 @@
       animation: glideIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Square-edged envelope container */
     .envelope {
       position: relative;
       width: 100%;
@@ -55,27 +54,23 @@
       transition: transform 0.65s ease;
     }
 
-    /* Shifted slightly lower so the pulled card fits inside the screen */
     .envelope.pulled {
       transform: translateY(125px);
     }
 
-    /* Cream card with matching cream lace border around the outside */
+    /* Scalloped outer edge + cream lace border */
     .letter-card {
+      --scallop-mask: radial-gradient(circle at 12px 12px, #000 11.5px, transparent 12px) 0 0 / 24px 24px repeat;
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-      height: 230px;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      height: 232px;
       background-color: #faf4e8;
       color: #2b2118;
-      border-radius: 14px;
-      border: 14px solid transparent;
-      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23faf4e8' stroke='%23dfd0b4' stroke-width='1'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Ccircle cx='30' cy='10' r='8'/%3E%3Ccircle cx='50' cy='10' r='8'/%3E%3Ccircle cx='10' cy='50' r='8'/%3E%3Ccircle cx='30' cy='50' r='8'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3Ccircle cx='10' cy='30' r='8'/%3E%3Ccircle cx='50' cy='30' r='8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4c2a1' stroke-width='1' stroke-dasharray='2,2'%3E%3Ccircle cx='10' cy='10' r='4.5'/%3E%3Ccircle cx='30' cy='10' r='4.5'/%3E%3Ccircle cx='50' cy='10' r='4.5'/%3E%3Ccircle cx='10' cy='50' r='4.5'/%3E%3Ccircle cx='30' cy='50' r='4.5'/%3E%3Ccircle cx='50' cy='50' r='4.5'/%3E%3Ccircle cx='10' cy='30' r='4.5'/%3E%3Ccircle cx='50' cy='30' r='4.5'/%3E%3C/g%3E%3Crect x='14' y='14' width='32' height='32' fill='%23faf4e8'/%3E%3C/svg%3E");
-      border-image-slice: 16 fill;
-      border-image-repeat: round;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
-      padding: 14px 16px;
+      -webkit-mask-image: var(--scallop-mask);
+      mask-image: var(--scallop-mask);
+      padding: 22px 24px;
       text-align: center;
       box-sizing: border-box;
       z-index: 2;
@@ -91,13 +86,22 @@
       align-items: center;
     }
 
-    /* Delicate inner lace stitching line */
+    /* Inner lace-style trim inside the scalloped edge */
     .letter-card::before {
       content: "";
       position: absolute;
-      inset: 2px;
-      border: 1.5px dotted #cbb894;
+      inset: 12px;
+      border: 3px dashed #e3d3b5;
       border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .letter-card::after {
+      content: "";
+      position: absolute;
+      inset: 17px;
+      border: 1.5px dotted #cbb894;
+      border-radius: 6px;
       pointer-events: none;
     }
 
@@ -105,7 +109,6 @@
       opacity: 1;
     }
 
-    /* Adjusted height & lift so it stays comfortably inside the viewport */
     .envelope.pulled .letter-card {
       opacity: 1;
       pointer-events: auto;
@@ -121,9 +124,10 @@
       max-height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 10px 6px 8px;
+      padding: 6px 10px 8px;
       width: 100%;
       box-sizing: border-box;
+      z-index: 1;
     }
 
     .envelope.pulled .letter-content {
@@ -190,7 +194,6 @@
       flex-shrink: 0;
     }
 
-    /* Left & right angled side folds */
     .envelope-sides {
       position: absolute;
       inset: 0;
@@ -201,7 +204,6 @@
       pointer-events: none;
     }
 
-    /* Bottom pocket */
     .envelope-bottom {
       position: absolute;
       inset: 0;
@@ -212,7 +214,6 @@
       pointer-events: none;
     }
 
-    /* Top triangular flap */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -232,7 +233,6 @@
       z-index: 1;
     }
 
-    /* Front label + button positioned inside the top flap area */
     .envelope-front {
       position: relative;
       z-index: 6;
@@ -306,7 +306,6 @@
       color: #2b2118;
     }
 
-    /* Larger Now Playing card in bottom-right with clickable button aligned to the green circle */
     .audio-dock {
       position: fixed;
       bottom: 16px;
@@ -356,7 +355,6 @@
       transform: translate(-50%, -50%) scale(1.05);
     }
 
-    /* Squared-off kitten photo in the bottom-left corner */
     .corner-kittens {
       position: fixed;
       bottom: 16px;
@@ -371,7 +369,6 @@
       pointer-events: none;
     }
 
-    /* Mobile adjustments so the opened card starts at the top and scrolls down */
     @media (max-width: 600px) {
       body {
         padding: 16px 14px 125px;
@@ -413,8 +410,7 @@
         right: 8px;
         bottom: 10px;
         height: 195px;
-        border-width: 11px;
-        padding: 10px 10px;
+        padding: 18px 18px;
       }
 
       .envelope.pulled .letter-card {
@@ -423,7 +419,7 @@
       }
 
       .letter-content {
-        padding: 2px 6px 4px;
+        padding: 4px 6px 6px;
       }
 
       .letter-card h1 {
@@ -474,7 +470,6 @@
   <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
 
   <div class="audio-dock">
-    <!-- Uses "play.jpg" when playing (|| icon) and "pause.jpg" when paused (▶ icon) -->
     <img id="now-playing-img" src="pause.jpg" alt="Now Playing: December by Ariana Grande" class="now-playing-img">
     <button
       type="button"
@@ -485,14 +480,12 @@
     ></button>
   </div>
 
-  <!-- Save the kitten photo in the same folder as index.html as "kittens.jpg" -->
   <img src="kittens.jpg" alt="Two cute kittens wearing red Santa outfits" class="corner-kittens">
 
   <div class="scene">
     <div class="envelope" id="envelope">
       <div class="envelope-flap"></div>
 
-      <!-- Card sits inside the envelope and slides out -->
       <div class="letter-card" id="letter-card">
         <div class="letter-content">
           <h1>Merry Christmas, Nerea!</h1>
@@ -538,7 +531,6 @@
       toggleHotspot.setAttribute("aria-label", isPaused ? "Play music" : "Pause music");
       toggleHotspot.setAttribute("title", isPaused ? "Play" : "Pause");
 
-      // Show "play.jpg" (pause icon) when playing; show "pause.jpg" (play icon) when paused
       const targetSrc = isPaused ? "pause.jpg" : "play.jpg";
       if (!nowPlayingImg.getAttribute("src").endsWith(targetSrc)) {
         nowPlayingImg.style.opacity = "0.75";
