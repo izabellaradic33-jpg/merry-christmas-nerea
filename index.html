@@ -414,14 +414,14 @@
       pointer-events: none;
     }
 
-    /* Christmas tree rotated upright and sized up to reach the left mark */
+    /* Christmas tree rotated upright and sized to reach the left red mark */
     .corner-tree {
       position: fixed;
-      bottom: 130px;
-      left: 8px;
-      width: min(84vh, 660px);
-      max-width: 390px;
-      height: auto;
+      bottom: 165px;
+      left: 16px;
+      width: 470px;
+      max-width: 68vh;
+      height: 210px;
       object-fit: contain;
       transform-origin: center center;
       transform: rotate(-90deg);
@@ -520,10 +520,13 @@
       }
 
       .corner-tree {
-        bottom: 88px;
-        left: 2px;
-        width: min(52dvh, 350px);
-        max-width: 195px;
+        bottom: 92px;
+        left: -28px;
+        width: 210px;
+        max-width: none;
+        height: 98px;
+        transform-origin: center center;
+        transform: rotate(-90deg);
       }
 
       .audio-dock {
