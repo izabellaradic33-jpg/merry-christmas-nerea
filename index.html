@@ -414,16 +414,16 @@
       pointer-events: none;
     }
 
-    /* Christmas tree rotated upright (-90deg) and matched to previous height */
+    /* Christmas tree rotated upright cleanly inside the bottom-left frame */
     .corner-tree {
       position: fixed;
-      bottom: 16px;
-      left: 18px;
-      width: min(64vh, 490px);
-      max-width: 265px;
+      bottom: 72px;
+      left: -35px;
+      width: min(56vh, 430px);
+      max-width: 250px;
       height: auto;
       object-fit: contain;
-      transform-origin: bottom left;
+      transform-origin: center center;
       transform: rotate(-90deg);
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
       z-index: 1;
@@ -520,10 +520,10 @@
       }
 
       .corner-tree {
-        bottom: 12px;
-        left: 12px;
-        width: min(36dvh, 250px);
-        max-width: 130px;
+        bottom: 48px;
+        left: -24px;
+        width: min(32dvh, 210px);
+        max-width: 120px;
       }
 
       .audio-dock {
