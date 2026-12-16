@@ -60,7 +60,7 @@
       transform: translateY(125px);
     }
 
-    /* Cream card with vintage eyelet & filigree lace border */
+    /* Cream card with even scalloped edges and subtle lace border */
     .letter-card {
       position: absolute;
       left: 14px;
@@ -68,23 +68,23 @@
       bottom: 12px;
       height: 232px;
       background-color: #faf4e8;
-      /* Fine diamond lace netting + eyelet ring pattern in the border band */
       background-image:
-        radial-gradient(circle, #3c3428 1.35px, transparent 1.6px),
-        radial-gradient(circle, transparent 4.2px, #cbb998 4.6px, #cbb998 5.4px, transparent 5.8px),
-        repeating-linear-gradient(45deg, rgba(196, 178, 146, 0.38) 0 1px, transparent 1px 5px),
-        repeating-linear-gradient(-45deg, rgba(196, 178, 146, 0.38) 0 1px, transparent 1px 5px);
-      background-size: 14px 14px, 14px 14px, 10px 10px, 10px 10px;
-      background-position: 0 0, 0 0, 0 0, 0 0;
+        radial-gradient(circle, transparent 4px, rgba(208, 190, 158, 0.45) 4.5px, rgba(208, 190, 158, 0.45) 5.5px, transparent 6px);
+      background-size: 20px 20px;
       color: #2b2118;
-      padding: 28px 30px;
+      padding: 26px 28px;
       text-align: center;
       box-sizing: border-box;
       z-index: 2;
       opacity: 0;
       pointer-events: none;
-      clip-path: url(#wavy-card-clip);
-      -webkit-clip-path: url(#wavy-card-clip);
+      --scallop-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' fill='%23000'/%3E%3Ccircle cx='16' cy='6' r='6' fill='%23000'/%3E%3Ccircle cx='16' cy='26' r='6' fill='%23000'/%3E%3Ccircle cx='6' cy='16' r='6' fill='%23000'/%3E%3Ccircle cx='26' cy='16' r='6' fill='%23000'/%3E%3C/svg%3E");
+      -webkit-mask-image: var(--scallop-tile);
+      mask-image: var(--scallop-tile);
+      -webkit-mask-repeat: round;
+      mask-repeat: round;
+      -webkit-mask-size: 32px 32px;
+      mask-size: 32px 32px;
       transition:
         opacity 0.2s ease,
         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -95,18 +95,14 @@
       align-items: center;
     }
 
-    /* Delicate beaded lace trim & eyelet pinhole border framing the cream paper center */
+    /* Crisp cream center with delicate dotted stitch trim */
     .letter-card::before {
       content: "";
       position: absolute;
-      inset: 22px;
+      inset: 20px;
       background-color: #faf4e8;
-      border: 2px dotted #5a4e3c;
-      box-shadow:
-        0 0 0 2px #faf4e8,
-        0 0 0 3.5px #cbb998,
-        inset 0 0 12px rgba(214, 198, 170, 0.35);
-      border-radius: 4px;
+      border: 1.5px dotted #cbb894;
+      border-radius: 6px;
       pointer-events: none;
       z-index: 0;
     }
@@ -425,10 +421,12 @@
         bottom: 10px;
         height: 195px;
         padding: 22px 22px;
+        -webkit-mask-size: 26px 26px;
+        mask-size: 26px 26px;
       }
 
       .letter-card::before {
-        inset: 17px;
+        inset: 16px;
       }
 
       .envelope.pulled .letter-card {
@@ -485,53 +483,6 @@
   </style>
 </head>
 <body>
-  <!-- Consistent scalloped lace outer contour -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-    <defs>
-      <clipPath id="wavy-card-clip" clipPathUnits="objectBoundingBox">
-        <path d="
-          M 0.03,0.035
-          Q 0.08,0.00 0.13,0.035
-          Q 0.18,0.00 0.23,0.035
-          Q 0.28,0.00 0.33,0.035
-          Q 0.38,0.00 0.43,0.035
-          Q 0.48,0.00 0.53,0.035
-          Q 0.58,0.00 0.63,0.035
-          Q 0.68,0.00 0.73,0.035
-          Q 0.78,0.00 0.83,0.035
-          Q 0.88,0.00 0.93,0.035
-          Q 0.97,0.02 0.97,0.08
-          Q 1.00,0.14 0.97,0.20
-          Q 1.00,0.26 0.97,0.32
-          Q 1.00,0.38 0.97,0.44
-          Q 1.00,0.50 0.97,0.56
-          Q 1.00,0.62 0.97,0.68
-          Q 1.00,0.74 0.97,0.80
-          Q 1.00,0.86 0.97,0.92
-          Q 0.98,0.96 0.93,0.965
-          Q 0.88,1.00 0.83,0.965
-          Q 0.78,1.00 0.73,0.965
-          Q 0.68,1.00 0.63,0.965
-          Q 0.58,1.00 0.53,0.965
-          Q 0.48,1.00 0.43,0.965
-          Q 0.38,1.00 0.33,0.965
-          Q 0.28,1.00 0.23,0.965
-          Q 0.18,1.00 0.13,0.965
-          Q 0.08,1.00 0.03,0.965
-          Q 0.00,0.94 0.03,0.88
-          Q 0.00,0.82 0.03,0.76
-          Q 0.00,0.70 0.03,0.64
-          Q 0.00,0.58 0.03,0.52
-          Q 0.00,0.46 0.03,0.40
-          Q 0.00,0.34 0.03,0.28
-          Q 0.00,0.22 0.03,0.16
-          Q 0.00,0.10 0.03,0.035
-          Z
-        " />
-      </clipPath>
-    </defs>
-  </svg>
-
   <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
 
   <div class="audio-dock">
