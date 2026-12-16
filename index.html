@@ -414,17 +414,16 @@
       pointer-events: none;
     }
 
-    /* Christmas tree rotated upright and sized to reach the left red mark */
+    /* Upright Christmas tree in the bottom-left corner */
     .corner-tree {
       position: fixed;
-      bottom: 165px;
-      left: 16px;
-      width: 470px;
-      max-width: 68vh;
-      height: 210px;
+      bottom: 16px;
+      left: 18px;
+      width: auto;
+      max-width: 260px;
+      height: min(62vh, 470px);
       object-fit: contain;
-      transform-origin: center center;
-      transform: rotate(-90deg);
+      object-position: left bottom;
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
       z-index: 1;
       pointer-events: none;
@@ -520,13 +519,11 @@
       }
 
       .corner-tree {
-        bottom: 92px;
-        left: -28px;
-        width: 210px;
-        max-width: none;
-        height: 98px;
-        transform-origin: center center;
-        transform: rotate(-90deg);
+        bottom: 12px;
+        left: 12px;
+        width: auto;
+        max-width: 125px;
+        height: min(34dvh, 235px);
       }
 
       .audio-dock {
