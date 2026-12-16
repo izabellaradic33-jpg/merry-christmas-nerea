@@ -356,13 +356,13 @@
       transform: translate(-50%, -50%) scale(1.05);
     }
 
-    /* Kitten photo in the top-right corner with no border */
+    /* Bigger kitten photo in the top-right corner with no border */
     .corner-kittens {
       position: fixed;
       top: 16px;
       right: 18px;
-      width: 175px;
-      height: 135px;
+      width: 240px;
+      height: 185px;
       object-fit: cover;
       border-radius: 0;
       border: none;
@@ -371,17 +371,17 @@
       pointer-events: none;
     }
 
-    /* Large Christmas tree photo in the bottom-left corner */
+    /* Smaller Christmas tree photo in the bottom-left corner */
     .corner-tree {
       position: fixed;
-      bottom: 12px;
-      left: 14px;
+      bottom: 16px;
+      left: 18px;
       width: auto;
-      max-width: 410px;
-      height: min(92vh, 760px);
+      max-width: 225px;
+      height: min(52vh, 410px);
       object-fit: contain;
       object-position: left bottom;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
       z-index: 1;
       pointer-events: none;
     }
@@ -471,21 +471,21 @@
       .corner-kittens {
         top: 12px;
         right: 12px;
-        width: 104px;
-        height: 80px;
+        width: 132px;
+        height: 102px;
       }
 
       .corner-tree {
         bottom: 12px;
         left: 12px;
-        max-width: 180px;
-        height: min(50dvh, 360px);
+        max-width: 115px;
+        height: min(28dvh, 200px);
       }
 
       .audio-dock {
         bottom: 12px;
         right: 12px;
-        width: calc(100vw - 196px);
+        width: calc(100vw - 140px);
         max-width: 245px;
       }
     }
