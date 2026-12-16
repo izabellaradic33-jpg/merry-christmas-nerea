@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry Christmas, Nerea!</title>
   <style>
     body {
@@ -11,6 +12,7 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       padding: 24px 20px;
       overflow: hidden;
@@ -117,6 +119,7 @@
       transition: opacity 0.45s ease 0.35s;
       max-height: 100%;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 4px 12px 6px 8px;
       width: 100%;
       box-sizing: border-box;
@@ -279,6 +282,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       transition: transform 0.15s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button:hover {
@@ -331,8 +335,9 @@
       position: absolute;
       left: 74.5%;
       top: 63.5%;
-      width: 58px;
-      height: 58px;
+      width: 14.5%;
+      aspect-ratio: 1 / 1;
+      height: auto;
       transform: translate(-50%, -50%);
       padding: 0;
       margin: 0;
@@ -363,6 +368,103 @@
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
       z-index: 1;
       pointer-events: none;
+    }
+
+    /* Mobile adjustments so phones don't require zooming */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 14px 125px;
+        align-items: center;
+      }
+
+      .scene {
+        max-width: 100%;
+      }
+
+      .envelope {
+        height: 225px;
+      }
+
+      .envelope-flap {
+        height: 124px;
+      }
+
+      .envelope-front h1 {
+        top: 30px;
+        font-size: 23px;
+      }
+
+      .prompt-fade {
+        top: 106px;
+      }
+
+      button {
+        padding: 9px 20px;
+        font-size: 15px;
+      }
+
+      .envelope.pulled {
+        transform: translateY(155px);
+      }
+
+      .letter-card {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        height: 195px;
+        padding: 16px 14px;
+      }
+
+      .envelope.pulled .letter-card {
+        transform: translateY(-165px);
+        height: min(68dvh, 470px);
+      }
+
+      .letter-content {
+        padding: 2px 6px 4px;
+      }
+
+      .letter-card h1 {
+        font-size: 19px;
+        margin-bottom: 8px;
+      }
+
+      .letter-card p {
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .card-footer-area {
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .ari-tree-img {
+        width: 92px;
+        height: 115px;
+      }
+
+      .footer-spacer {
+        width: 92px;
+      }
+
+      .signature {
+        font-size: 15px;
+      }
+
+      .corner-kittens {
+        bottom: 12px;
+        left: 12px;
+        width: 112px;
+        height: 86px;
+      }
+
+      .audio-dock {
+        bottom: 12px;
+        right: 12px;
+        width: calc(100vw - 142px);
+        max-width: 245px;
+      }
     }
   </style>
 </head>
