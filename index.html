@@ -414,16 +414,17 @@
       pointer-events: none;
     }
 
-    /* Christmas tree photo in the bottom-left corner sized to the marked height */
+    /* Christmas tree rotated upright (-90deg) and matched to previous height */
     .corner-tree {
       position: fixed;
       bottom: 16px;
       left: 18px;
-      width: auto;
+      width: min(64vh, 490px);
       max-width: 265px;
-      height: min(64vh, 490px);
+      height: auto;
       object-fit: contain;
-      object-position: left bottom;
+      transform-origin: bottom left;
+      transform: rotate(-90deg);
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
       z-index: 1;
       pointer-events: none;
@@ -521,8 +522,8 @@
       .corner-tree {
         bottom: 12px;
         left: 12px;
+        width: min(36dvh, 250px);
         max-width: 130px;
-        height: min(36dvh, 250px);
       }
 
       .audio-dock {
@@ -612,7 +613,6 @@
           const j = Math.floor(Math.random() * (i + 1));
           [batch[i], batch[j]] = [batch[j], batch[i]];
         }
-        // Avoid placing the exact same sticker back-to-back across batches
         if (queue.length > 0 && queue[queue.length - 1] === batch[0] && batch.length > 1) {
           [batch[0], batch[1]] = [batch[1], batch[0]];
         }
@@ -627,7 +627,6 @@
       const laneWidthPct = 92 / count;
       const stickers = buildShuffledStickerQueue(count);
 
-      // Stagger vertical positions evenly like falling snow
       const phaseOffsets = Array.from({ length: count }, (_, idx) => {
         const slot = (idx + 0.15 + Math.random() * 0.7) / count;
         return slot;
