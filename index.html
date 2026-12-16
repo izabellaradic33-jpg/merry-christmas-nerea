@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Merry Christmas, Nerea!</title>
+  <style>
+    body {
+      background-color: #143628; /* Deep forest green */
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 20px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    @keyframes glideIn {
+      0% {
+        opacity: 0;
+        transform: translateX(-80vw) rotate(-6deg) scale(0.85);
+      }
+      70% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotate(0deg) scale(1);
+      }
+    }
+
+    .scene {
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+      animation: glideIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Square-edged envelope container */
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      background-color: #b8986a;
+      border-radius: 0;
+      border: 2px solid #d4af37;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      perspective: 1000px;
+      transition: transform 0.65s ease;
+    }
+
+    /* Shifted slightly lower so the pulled card fits inside the screen */
+    .envelope.pulled {
+      transform: translateY(125px);
+    }
+
+    /* The cream card tucked inside the envelope */
+    .letter-card {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 14px;
+      height: 230px;
+      background-color: #faf4e8;
+      color: #2b2118;
+      border-radius: 14px;
+      border: 2px solid #d4af37;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      padding: 22px 24px;
+      text-align: center;
+      box-sizing: border-box;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.2s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.65s ease,
+        box-shadow 0.65s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    /* Red dashed inner border matching the signature */
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed #8b1e24;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .envelope.opening .letter-card {
+      opacity: 1;
+    }
+
+    /* Adjusted height & lift so it stays comfortably inside the viewport */
+    .envelope.pulled .letter-card {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-165px);
+      height: 410px;
+      z-index: 6;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-content {
+      position: relative;
+      opacity: 0;
+      transition: opacity 0.45s ease 0.35s;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 4px 12px 6px 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .envelope.pulled .letter-content {
+      opacity: 1;
+    }
+
+    .letter-card h1 {
+      color: #143628;
+      margin: 2px 0 10px;
+      font-size: 22px;
+    }
+
+    .letter-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+
+    .letter-card p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .card-footer-area {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ari-tree-img {
+      display: block;
+      width: 135px;
+      height: 165px;
+      object-fit: contain;
+      object-position: left bottom;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      flex-shrink: 0;
+      margin-left: -4px;
+      margin-bottom: -4px;
+    }
+
+    .signoff-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
+    }
+
+    .signature {
+      font-style: italic;
+      color: #8b1e24;
+      font-weight: bold;
+      margin: 0;
+      font-size: 16.5px;
+    }
+
+    .footer-spacer {
+      width: 135px;
+      flex-shrink: 0;
+    }
+
+    /* Left & right angled side folds */
+    .envelope-sides {
+      position: absolute;
+      inset: 0;
+      background-color: #caa97a;
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Bottom pocket */
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background-color: #a98657;
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      border-radius: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Top triangular flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 148px;
+      background-color: #d6b88d;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Front label + button positioned inside the top flap area */
+    .envelope-front {
+      position: relative;
+      z-index: 6;
+      height: 100%;
+      transition: opacity 0.25s ease;
+    }
+
+    .envelope.opening .envelope-front {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-front h1 {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      color: #fff8e7;
+      text-shadow: 0 2px 6px rgba(43, 33, 24, 0.45);
+      font-size: 27px;
+    }
+
+    .prompt-fade {
+      position: absolute;
+      top: 130px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .prompt-fade.visible {
+      opacity: 1;
+    }
+
+    button {
+      background-color: #8b1e24;
+      color: #fff8e7;
+      border: 1.5px solid #d4af37;
+      padding: 10px 24px;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #a8242b;
+      transform: scale(1.04);
+    }
+
+    .back-btn {
+      background-color: transparent;
+      color: #6b5847;
+      border: 1.5px solid #c8a96e;
+      padding: 5px 16px;
+      font-size: 13.5px;
+      margin-top: 8px;
+      box-shadow: none;
+    }
+
+    .back-btn:hover {
+      background-color: #ebe0cc;
+      color: #2b2118;
+    }
+
+    /* Larger Now Playing card in bottom-right with clickable button aligned to the green circle */
+    .audio-dock {
+      position: fixed;
+      bottom: 16px;
+      right: 18px;
+      z-index: 10;
+      width: 400px;
+      max-width: calc(100vw - 36px);
+      border: none;
+      background: none;
+      box-shadow: none;
+    }
+
+    .now-playing-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: none;
+      box-shadow: none;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .card-toggle-hotspot {
+      position: absolute;
+      left: 74.5%;
+      top: 63.5%;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: pointer;
+      z-index: 12;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .card-toggle-hotspot:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    /* Squared-off kitten photo in the bottom-left corner */
+    .corner-kittens {
+      position: fixed;
+      bottom: 16px;
+      left: 18px;
+      width: 195px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 0;
+      border: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
+
+  <div class="audio-dock">
+    <!-- Uses "play.jpg" when playing (|| icon) and "pause.jpg" when paused (▶ icon) -->
+    <img id="now-playing-img" src="pause.jpg" alt="Now Playing: December by Ariana Grande" class="now-playing-img">
+    <button
+      type="button"
+      class="card-toggle-hotspot"
+      id="card-toggle-hotspot"
+      aria-label="Play or pause music"
+      title="Play / Pause"
+    ></button>
+  </div>
+
+  <!-- Save the kitten photo in the same folder as index.html as "kittens.jpg" -->
+  <img src="kittens.jpg" alt="Two cute kittens wearing red Santa outfits" class="corner-kittens">
+
+  <div class="scene">
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap"></div>
+
+      <!-- Card sits inside the envelope and slides out -->
+      <div class="letter-card" id="letter-card">
+        <div class="letter-content">
+          <h1>Merry Christmas, Nerea!</h1>
+          <p>I know today isn’t going to feel the same after losing your nana, and I’m incredibly sorry you have to go through that. I spent a few weeks learning how to make this website because even though we haven't met in person, I didn’t want the distance to stop me from giving you a proper card.</p>
+          <p>You’re a beautiful girl, Nerea with such a big heart. You're so immensely funny and such a sweetheart, I can only imagine how nice and fulfilling it must be to be around a person like you. I love how you’re always there for me whenever I yap about stupid shit and we can talk about dumb things and laugh all the time. You always have the funniest responses and perfect sticker choices. I just know you’re going to make the absolute best teacher next year.</p>
+          <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you. I’m forever thankful that you’re in my life. I hope today treats you gently, Merry Christmas Nerea, I love you so much!</p>
+          <div class="card-footer-area">
+            <img src="aritree.jpg" alt="Ariana Grande wearing a Christmas tree headpiece" class="ari-tree-img">
+            <div class="signoff-center">
+              <div class="signature">Love, Izabella</div>
+              <button class="back-btn" id="back-btn">← back</button>
+            </div>
+            <div class="footer-spacer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-sides"></div>
+      <div class="envelope-bottom"></div>
+
+      <div class="envelope-front">
+        <h1>For: Nerea </h1>
+        <div class="prompt-fade" id="open-prompt">
+          <button id="open-btn">click here :)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openPrompt = document.getElementById("open-prompt");
+    const openBtn = document.getElementById("open-btn");
+    const envelope = document.getElementById("envelope");
+    const backBtn = document.getElementById("back-btn");
+    const bgMusic = document.getElementById("bg-music");
+    const nowPlayingImg = document.getElementById("now-playing-img");
+    const toggleHotspot = document.getElementById("card-toggle-hotspot");
+
+    bgMusic.volume = 0.75;
+
+    function syncCardState() {
+      const isPaused = bgMusic.paused;
+      toggleHotspot.setAttribute("aria-label", isPaused ? "Play music" : "Pause music");
+      toggleHotspot.setAttribute("title", isPaused ? "Play" : "Pause");
+
+      // Show "play.jpg" (pause icon) when playing; show "pause.jpg" (play icon) when paused
+      const targetSrc = isPaused ? "pause.jpg" : "play.jpg";
+      if (!nowPlayingImg.getAttribute("src").endsWith(targetSrc)) {
+        nowPlayingImg.style.opacity = "0.75";
+        nowPlayingImg.src = targetSrc;
+        nowPlayingImg.onload = () => {
+          nowPlayingImg.style.opacity = "1";
+        };
+      }
+    }
+
+    function playMusic() {
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          syncCardState();
+        }).catch(() => {
+          syncCardState();
+        });
+      } else {
+        syncCardState();
+      }
+    }
+
+    function toggleMusic(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+        syncCardState();
+      }
+    }
+
+    bgMusic.addEventListener("play", syncCardState);
+    bgMusic.addEventListener("pause", syncCardState);
+    toggleHotspot.addEventListener("click", toggleMusic);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncCardState();
+      playMusic();
+    });
+    playMusic();
+
+    setTimeout(() => {
+      openPrompt.classList.add("visible");
+    }, 1200);
+
+    openBtn.addEventListener("click", () => {
+      playMusic();
+      envelope.classList.add("opening");
+      setTimeout(() => {
+        envelope.classList.add("pulled");
+      }, 450);
+    });
+
+    backBtn.addEventListener("click", () => {
+      envelope.classList.remove("pulled");
+      setTimeout(() => {
+        envelope.classList.remove("opening");
+      }, 600);
+    });
+  </script>
+</body>
+</html>
