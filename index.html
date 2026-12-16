@@ -60,7 +60,7 @@
       transform: translateY(125px);
     }
 
-    /* Clean cream card with a refined festive border & subtle pattern */
+    /* Clean cream card with refined border and no corner circles */
     .letter-card {
       position: absolute;
       left: 14px;
@@ -68,11 +68,6 @@
       bottom: 12px;
       height: 232px;
       background-color: #faf4e8;
-      background-image:
-        radial-gradient(circle at 0 0, rgba(212, 175, 55, 0.14) 0, rgba(212, 175, 55, 0.14) 28px, transparent 29px),
-        radial-gradient(circle at 100% 0, rgba(139, 30, 36, 0.08) 0, rgba(139, 30, 36, 0.08) 28px, transparent 29px),
-        radial-gradient(circle at 0 100%, rgba(139, 30, 36, 0.08) 0, rgba(139, 30, 36, 0.08) 28px, transparent 29px),
-        radial-gradient(circle at 100% 100%, rgba(212, 175, 55, 0.14) 0, rgba(212, 175, 55, 0.14) 28px, transparent 29px);
       color: #2b2118;
       border-radius: 14px;
       border: 2px solid #d4af37;
@@ -361,7 +356,7 @@
       transform: translate(-50%, -50%) scale(1.05);
     }
 
-    /* Kitten photo moved to the top-right corner */
+    /* Kitten photo in the top-right corner with no border */
     .corner-kittens {
       position: fixed;
       top: 16px;
@@ -370,23 +365,23 @@
       height: 135px;
       object-fit: cover;
       border-radius: 0;
-      border: 2px solid #d4af37;
+      border: none;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Large Christmas tree photo in the bottom-left corner */
+    /* Bigger Christmas tree photo in the bottom-left corner */
     .corner-tree {
       position: fixed;
       bottom: 16px;
       left: 18px;
       width: auto;
-      max-width: 260px;
-      height: min(56vh, 430px);
+      max-width: 340px;
+      height: min(82vh, 660px);
       object-fit: contain;
       object-position: left bottom;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
       z-index: 1;
       pointer-events: none;
     }
@@ -483,14 +478,14 @@
       .corner-tree {
         bottom: 12px;
         left: 12px;
-        max-width: 125px;
-        height: min(30dvh, 220px);
+        max-width: 150px;
+        height: min(42dvh, 300px);
       }
 
       .audio-dock {
         bottom: 12px;
         right: 12px;
-        width: calc(100vw - 150px);
+        width: calc(100vw - 170px);
         max-width: 245px;
       }
     }
