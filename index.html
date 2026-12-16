@@ -60,7 +60,7 @@
       transform: translateY(125px);
     }
 
-    /* Cream card with circular lace pattern and wavy scalloped outer edge */
+    /* Cream card with vintage eyelet & filigree lace border */
     .letter-card {
       position: absolute;
       left: 14px;
@@ -68,19 +68,23 @@
       bottom: 12px;
       height: 232px;
       background-color: #faf4e8;
+      /* Fine diamond lace netting + eyelet ring pattern in the border band */
       background-image:
-        radial-gradient(circle, transparent 5px, rgba(214, 196, 165, 0.55) 5.5px, rgba(214, 196, 165, 0.55) 6.5px, transparent 7px),
-        radial-gradient(circle, rgba(214, 196, 165, 0.45) 1.5px, transparent 2px);
-      background-size: 20px 20px, 20px 20px;
-      background-position: 0 0, 10px 10px;
+        radial-gradient(circle, #3c3428 1.35px, transparent 1.6px),
+        radial-gradient(circle, transparent 4.2px, #cbb998 4.6px, #cbb998 5.4px, transparent 5.8px),
+        repeating-linear-gradient(45deg, rgba(196, 178, 146, 0.38) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(-45deg, rgba(196, 178, 146, 0.38) 0 1px, transparent 1px 5px);
+      background-size: 14px 14px, 14px 14px, 10px 10px, 10px 10px;
+      background-position: 0 0, 0 0, 0 0, 0 0;
       color: #2b2118;
-      border-radius: 18px;
-      padding: 24px 26px;
+      padding: 28px 30px;
       text-align: center;
       box-sizing: border-box;
       z-index: 2;
       opacity: 0;
       pointer-events: none;
+      clip-path: url(#wavy-card-clip);
+      -webkit-clip-path: url(#wavy-card-clip);
       transition:
         opacity 0.2s ease,
         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -91,14 +95,18 @@
       align-items: center;
     }
 
-    /* Solid cream center behind text so circular lace frames the border cleanly */
+    /* Delicate beaded lace trim & eyelet pinhole border framing the cream paper center */
     .letter-card::before {
       content: "";
       position: absolute;
-      inset: 18px;
+      inset: 22px;
       background-color: #faf4e8;
-      border: 1.5px dotted #cbb894;
-      border-radius: 10px;
+      border: 2px dotted #5a4e3c;
+      box-shadow:
+        0 0 0 2px #faf4e8,
+        0 0 0 3.5px #cbb998,
+        inset 0 0 12px rgba(214, 198, 170, 0.35);
+      border-radius: 4px;
       pointer-events: none;
       z-index: 0;
     }
@@ -416,11 +424,11 @@
         right: 8px;
         bottom: 10px;
         height: 195px;
-        padding: 20px 20px;
+        padding: 22px 22px;
       }
 
       .letter-card::before {
-        inset: 14px;
+        inset: 17px;
       }
 
       .envelope.pulled .letter-card {
@@ -477,55 +485,52 @@
   </style>
 </head>
 <body>
-  <!-- Wavy/scalloped outer edge mask matching the hand-drawn wave contour -->
+  <!-- Consistent scalloped lace outer contour -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <clipPath id="wavy-card-clip" clipPathUnits="objectBoundingBox">
         <path d="
-          M 0.03,0.04
-          Q 0.08,0.00 0.13,0.04
-          Q 0.18,0.00 0.23,0.04
-          Q 0.28,0.00 0.33,0.04
-          Q 0.38,0.00 0.43,0.04
-          Q 0.48,0.00 0.53,0.04
-          Q 0.58,0.00 0.63,0.04
-          Q 0.68,0.00 0.73,0.04
-          Q 0.78,0.00 0.83,0.04
-          Q 0.88,0.00 0.93,0.04
+          M 0.03,0.035
+          Q 0.08,0.00 0.13,0.035
+          Q 0.18,0.00 0.23,0.035
+          Q 0.28,0.00 0.33,0.035
+          Q 0.38,0.00 0.43,0.035
+          Q 0.48,0.00 0.53,0.035
+          Q 0.58,0.00 0.63,0.035
+          Q 0.68,0.00 0.73,0.035
+          Q 0.78,0.00 0.83,0.035
+          Q 0.88,0.00 0.93,0.035
           Q 0.97,0.02 0.97,0.08
-          Q 1.00,0.16 0.97,0.24
-          Q 1.00,0.32 0.97,0.40
-          Q 1.00,0.48 0.97,0.56
-          Q 1.00,0.64 0.97,0.72
-          Q 1.00,0.80 0.97,0.88
-          Q 0.99,0.95 0.93,0.96
-          Q 0.88,1.00 0.83,0.96
-          Q 0.78,1.00 0.73,0.96
-          Q 0.68,1.00 0.63,0.96
-          Q 0.58,1.00 0.53,0.96
-          Q 0.48,1.00 0.43,0.96
-          Q 0.38,1.00 0.33,0.96
-          Q 0.28,1.00 0.23,0.96
-          Q 0.18,1.00 0.13,0.96
-          Q 0.08,1.00 0.03,0.96
-          Q 0.00,0.92 0.03,0.84
-          Q 0.00,0.76 0.03,0.68
-          Q 0.00,0.60 0.03,0.52
-          Q 0.00,0.44 0.03,0.36
-          Q 0.00,0.28 0.03,0.20
-          Q 0.00,0.12 0.03,0.04
+          Q 1.00,0.14 0.97,0.20
+          Q 1.00,0.26 0.97,0.32
+          Q 1.00,0.38 0.97,0.44
+          Q 1.00,0.50 0.97,0.56
+          Q 1.00,0.62 0.97,0.68
+          Q 1.00,0.74 0.97,0.80
+          Q 1.00,0.86 0.97,0.92
+          Q 0.98,0.96 0.93,0.965
+          Q 0.88,1.00 0.83,0.965
+          Q 0.78,1.00 0.73,0.965
+          Q 0.68,1.00 0.63,0.965
+          Q 0.58,1.00 0.53,0.965
+          Q 0.48,1.00 0.43,0.965
+          Q 0.38,1.00 0.33,0.965
+          Q 0.28,1.00 0.23,0.965
+          Q 0.18,1.00 0.13,0.965
+          Q 0.08,1.00 0.03,0.965
+          Q 0.00,0.94 0.03,0.88
+          Q 0.00,0.82 0.03,0.76
+          Q 0.00,0.70 0.03,0.64
+          Q 0.00,0.58 0.03,0.52
+          Q 0.00,0.46 0.03,0.40
+          Q 0.00,0.34 0.03,0.28
+          Q 0.00,0.22 0.03,0.16
+          Q 0.00,0.10 0.03,0.035
           Z
         " />
       </clipPath>
     </defs>
   </svg>
-
-  <style>
-    .letter-card {
-      clip-path: url(#wavy-card-clip);
-      -webkit-clip-path: url(#wavy-card-clip);
-    }
-  </style>
 
   <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
 
