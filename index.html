@@ -370,7 +370,7 @@
       pointer-events: none;
     }
 
-    /* Mobile adjustments so phones don't require zooming */
+    /* Mobile adjustments so the opened card starts at the top and scrolls down */
     @media (max-width: 600px) {
       body {
         padding: 16px 14px 125px;
@@ -416,8 +416,8 @@
       }
 
       .envelope.pulled .letter-card {
-        transform: translateY(-165px);
-        height: min(68dvh, 470px);
+        transform: translateY(-95px);
+        height: min(46dvh, 360px);
       }
 
       .letter-content {
