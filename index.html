@@ -1,13 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry Christmas, Nerea!</title>
+  <title>Merry Christmas, Nere!</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <style>
     body {
-      background-color: #143628; /* Deep forest green */
+      background: url("green.jpg") center / 100% 100% no-repeat fixed #143628; /
       font-family: Georgia, serif;
       display: flex;
       justify-content: center;
@@ -20,13 +21,13 @@
       box-sizing: border-box;
     }
 
-    /* Background sticker confetti layer */
+    /* Background sticker confetti layer (clickable sprinkles) */
     .confetti-layer {
       position: fixed;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      z-index: 0;
+      z-index: 2;
     }
 
     .sticker-confetti {
@@ -35,11 +36,153 @@
       object-fit: cover;
       border-radius: 16px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
       will-change: transform, opacity;
       animation-name: stickerFall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
+      transition: filter 0.15s ease;
+    }
+
+    .sticker-confetti:hover {
+      filter: brightness(1.08);
+    }
+
+    .sticker-confetti.eager-sticker {
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.78), 0 8px 18px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Floating "click me!" badges following up to 2 spaced-apart stickers until near bottom */
+    .click-me-badge {
+      position: fixed;
+      z-index: 19;
+      background-color: #8b1e24;
+      color: #fff8e7;
+      border: 1.5px solid #d4af37;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translate(-50%, -100%) scale(0.9);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .click-me-badge::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #d4af37 transparent transparent transparent;
+    }
+
+    .click-me-badge.visible {
+      opacity: 1;
+      transform: translate(-50%, calc(-100% - 8px)) scale(1);
+      animation: eagerWiggle 0.68s ease-in-out infinite;
+    }
+
+    @keyframes eagerWiggle {
+      0%, 100% {
+        transform: translate(-50%, calc(-100% - 7px)) scale(1) rotate(-3deg);
+      }
+      50% {
+        transform: translate(-50%, calc(-100% - 13px)) scale(1.1) rotate(3deg);
+      }
+    }
+
+    /* Gentle snowfall overlay layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .snow-layer.active {
+      opacity: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.88);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -20px, 0);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate3d(var(--snow-drift, 14px), 52vh, 0);
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(calc(var(--snow-drift, 14px) * -0.6), 110vh, 0);
+        opacity: 0;
+      }
+    }
+
+    /* Chat bubble following a clicked sticker sprinkle */
+    .pickup-bubble {
+      position: fixed;
+      z-index: 20;
+      max-width: min(270px, calc(100vw - 32px));
+      background-color: #faf4e8;
+      color: #2b2118;
+      border: 2px solid #d4af37;
+      border-radius: 16px;
+      padding: 11px 15px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      font-style: italic;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, calc(-100% - 10px)) scale(0.92);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .pickup-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0 8px;
+      border-style: solid;
+      border-color: #d4af37 transparent transparent transparent;
+    }
+
+    .pickup-bubble.visible {
+      opacity: 1;
+      transform: translate(-50%, calc(-100% - 10px)) scale(1);
     }
 
     @keyframes stickerFall {
@@ -63,6 +206,150 @@
       }
     }
 
+    /* Top-flap beige (#d6b88d) card box without yellow border */
+    .intro-gate {
+      position: relative;
+      z-index: 5;
+      max-width: 490px;
+      width: 100%;
+      text-align: center;
+      background-color: #d6b88d;
+      color: #1a1410;
+      border-radius: 14px;
+      border: none;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      padding: 30px 26px;
+      box-sizing: border-box;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .intro-gate::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(139, 30, 36, 0.35);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+
+    .intro-gate.hidden {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      pointer-events: none;
+      position: fixed;
+    }
+
+    .intro-await {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(27px, 4.8vw, 36px);
+      font-style: italic;
+      color: #000000;
+      margin: 0 0 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .intro-await.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .santa-question-wrap {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .santa-question-wrap.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .santa-question {
+      font-size: clamp(17px, 3.1vw, 20.5px);
+      line-height: 1.52;
+      margin: 0 0 22px;
+      color: #1a1410;
+    }
+
+    .santa-speaker {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #8b1e24;
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-style: normal;
+    }
+
+    .choice-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tick-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #c8a96e;
+      background: #faf4e8;
+      color: #2b2118;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 33, 24, 0.16);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tick-choice:hover {
+      background: #8b1e24;
+      border-color: #8b1e24;
+      color: #ffffff;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .tick-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 2px solid #8b1e24;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      background: #fff8e7;
+      color: #8b1e24;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tick-choice:hover .tick-box {
+      border-color: #ffffff;
+    }
+
+    .tick-choice.checked {
+      background: #8b1e24;
+      border-color: #8b1e24;
+      color: #ffffff;
+    }
+
+    .tick-choice.checked .tick-box {
+      background: #fff8e7;
+      border-color: #fff8e7;
+      color: #8b1e24;
+    }
+
     @keyframes glideIn {
       0% {
         opacity: 0;
@@ -82,18 +369,24 @@
       width: 100%;
       max-width: 500px;
       position: relative;
-      z-index: 2;
-      animation: glideIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 4;
+      display: none;
+      opacity: 0;
     }
 
-    /* Square-edged envelope container */
+    .scene.active {
+      display: block;
+      animation: glideIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Square-edged envelope container without border */
     .envelope {
       position: relative;
       width: 100%;
       height: 270px;
       background-color: #b8986a;
       border-radius: 0;
-      border: 2px solid #d4af37;
+      border: none;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
       perspective: 1000px;
       transition: transform 0.65s ease;
@@ -124,9 +417,9 @@
       pointer-events: none;
       transition:
         opacity 0.2s ease,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.65s ease,
-        box-shadow 0.65s ease;
+        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.75s ease,
+        box-shadow 0.75s ease;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -180,6 +473,12 @@
       font-size: 22px;
     }
 
+    .verdict-note {
+      font-style: italic;
+      color: #8b1e24;
+      font-weight: bold;
+    }
+
     .letter-card p {
       margin: 0 0 10px;
       font-size: 14.5px;
@@ -229,9 +528,18 @@
       font-size: 16.5px;
     }
 
-    .footer-spacer {
+    .grinch-img {
+      display: block;
       width: 135px;
+      height: 165px;
+      object-fit: contain;
+      object-position: right bottom;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
       flex-shrink: 0;
+      margin-right: -4px;
+      margin-bottom: -4px;
     }
 
     /* Left & right angled side folds */
@@ -276,7 +584,7 @@
       z-index: 1;
     }
 
-    /* Front label + button positioned inside the top flap area */
+    /* Front label + buttons positioned inside the envelope */
     .envelope-front {
       position: relative;
       z-index: 6;
@@ -291,34 +599,73 @@
 
     .envelope-front h1 {
       position: absolute;
-      top: 38px;
+      top: 30px;
       left: 0;
       right: 0;
       margin: 0;
       text-align: center;
-      color: #fff8e7;
-      text-shadow: 0 2px 6px rgba(43, 33, 24, 0.45);
-      font-size: 27px;
+      font-family: Georgia, serif;
+      color: #000000;
+      text-shadow: 0 1px 4px rgba(255, 248, 231, 0.65);
+      font-size: clamp(30px, 5vw, 35px);
     }
 
     .prompt-fade {
       position: absolute;
-      top: 130px;
+      top: 124px;
       left: 0;
       right: 0;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.5s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .prompt-fade.visible {
       opacity: 1;
     }
 
+    #open-btn {
+      background-color: #ad251e;
+      color: #ffffff;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, opacity 0.35s ease;
+    }
+
+    #open-btn:hover {
+      background-color: #c42b23;
+      color: #ffffff;
+    }
+
+    .envelope.opening #open-btn {
+      position: relative;
+      z-index: 7;
+      transform: translateY(-78px);
+    }
+
+    .envelope.pulled #open-btn {
+      transform: translateY(-243px);
+    }
+
+    .envelope-back-btn {
+      background-color: #faf4e8;
+      color: #6b5847;
+      border: 1.5px solid #d4af37;
+      padding: 5px 16px;
+      font-size: 13px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .envelope-back-btn:hover {
+      background-color: #ebe0cc;
+      color: #2b2118;
+    }
+
     button {
       background-color: #8b1e24;
       color: #fff8e7;
-      border: 1.5px solid #d4af37;
+      border: none;
       padding: 10px 24px;
       font-family: Georgia, serif;
       font-size: 16px;
@@ -350,17 +697,111 @@
       color: #2b2118;
     }
 
-    /* Larger Now Playing card in bottom-right with clickable button aligned to the green circle */
+    /* Bottom-right dock: stack order dynamically swaps if dial is larger than snow button */
     .audio-dock {
       position: fixed;
       bottom: 16px;
-      right: 18px;
+      right: 36px;
       z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
       width: 400px;
-      max-width: calc(100vw - 36px);
+      max-width: calc(100vw - 56px);
       border: none;
       background: none;
       box-shadow: none;
+    }
+
+    .dock-controls-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .speed-dial-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(250, 244, 232, 0.94);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      color: #143628;
+      font-size: 11px;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .dial-track {
+      position: relative;
+      width: 68px;
+      height: 18px;
+      border-radius: 999px;
+      background: #e6d5b8;
+      border: 1px solid #c8a96e;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .dial-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8b1e24;
+      border: 1.5px solid #fff8e7;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .dial-knob.dragging {
+      cursor: grabbing;
+      background: #a8242b;
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .dial-readout {
+      color: #8b1e24;
+      font-size: 11px;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .snow-toggle-btn {
+      padding: 4px 11px;
+      font-size: 11.5px;
+      line-height: 1.2;
+      border-radius: 999px;
+      background-color: rgba(250, 244, 232, 0.94);
+      color: #143628;
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      align-self: flex-end;
+    }
+
+    .snow-toggle-btn:hover {
+      background-color: #faf4e8;
+      color: #8b1e24;
+      transform: scale(1.04);
+    }
+
+    .snow-toggle-btn.is-on {
+      background-color: #8b1e24;
+      color: #fff8e7;
+      border-color: #d4af37;
+    }
+
+    .now-player-box {
+      position: relative;
+      width: 100%;
     }
 
     .now-playing-img {
@@ -404,14 +845,14 @@
     .corner-kittens {
       position: fixed;
       top: 16px;
-      right: 18px;
+      right: 36px;
       width: 225px;
       height: 175px;
       object-fit: cover;
       border-radius: 0;
       border: none;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-      z-index: 1;
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -426,7 +867,7 @@
       object-fit: contain;
       object-position: left bottom;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
-      z-index: 1;
+      z-index: 3;
       pointer-events: none;
     }
 
@@ -435,6 +876,15 @@
       body {
         padding: 16px 14px 125px;
         align-items: center;
+      }
+
+      .intro-gate {
+        padding: 24px 18px;
+      }
+
+      .tick-choice {
+        padding: 10px 18px;
+        font-size: 15.5px;
       }
 
       .scene {
@@ -450,12 +900,13 @@
       }
 
       .envelope-front h1 {
-        top: 30px;
-        font-size: 23px;
+        top: 24px;
+        font-size: 27px;
       }
 
       .prompt-fade {
-        top: 106px;
+        top: 98px;
+        gap: 14px;
       }
 
       button {
@@ -465,6 +916,14 @@
 
       .envelope.pulled {
         transform: translateY(155px);
+      }
+
+      .envelope.opening #open-btn {
+        transform: translateY(-62px);
+      }
+
+      .envelope.pulled #open-btn {
+        transform: translateY(-157px);
       }
 
       .letter-card {
@@ -504,8 +963,9 @@
         height: 115px;
       }
 
-      .footer-spacer {
+      .grinch-img {
         width: 92px;
+        height: 115px;
       }
 
       .signature {
@@ -514,74 +974,149 @@
 
       .corner-kittens {
         top: 12px;
-        right: 12px;
-        width: 140px;
-        height: 108px;
+        right: 22px;
+        width: 136px;
+        height: 105px;
       }
 
       .corner-tree {
         bottom: 12px;
         left: 12px;
         width: auto;
-        max-width: 175px;
+        max-width: 170px;
         height: min(44dvh, 300px);
       }
 
       .audio-dock {
         bottom: 12px;
-        right: 12px;
-        width: calc(100vw - 202px);
-        max-width: 220px;
+        right: 22px;
+        gap: 2px;
+        width: 215px;
+        max-width: calc(100vw - 204px);
+      }
+
+      .speed-dial-box {
+        padding: 3px 7px;
+        gap: 5px;
+        font-size: 10px;
+      }
+
+      .dial-track {
+        width: 50px;
+        height: 16px;
+      }
+
+      .dial-knob {
+        width: 14px;
+        height: 14px;
+      }
+
+      .dial-readout {
+        font-size: 10px;
+        min-width: 28px;
+      }
+
+      .snow-toggle-btn {
+        padding: 3px 9px;
+        font-size: 10.5px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confetti-layer" aria-label="Festive sticker sprinkles"></div>
+  <div id="click-me-pool" aria-hidden="true"></div>
+  <div class="pickup-bubble" id="pickup-bubble" role="status" aria-live="polite"></div>
 
   <audio id="bg-music" src="ari.mp3" loop preload="auto"></audio>
 
   <div class="audio-dock">
-    <!-- Uses "play.jpg" when playing (|| icon) and "pause.jpg" when paused (▶ icon) -->
-    <img id="now-playing-img" src="pause.jpg" alt="Now Playing: December by Ariana Grande" class="now-playing-img">
-    <button
-      type="button"
-      class="card-toggle-hotspot"
-      id="card-toggle-hotspot"
-      aria-label="Play or pause music"
-      title="Play / Pause"
-    ></button>
+    <div class="dock-controls-stack" id="dock-controls-stack">
+      <div class="speed-dial-box" id="speed-dial-box" title="Drag the circle left or right to change sprinkle speed">
+        <span>Speed</span>
+        <div class="dial-track" id="dial-track" role="slider" aria-label="Sprinkle speed dial" aria-valuemin="0.25" aria-valuemax="2.2" aria-valuenow="0.7" tabindex="0">
+          <div class="dial-knob" id="dial-knob"></div>
+        </div>
+        <span class="dial-readout" id="dial-readout">0.70x</span>
+      </div>
+
+      <button
+        type="button"
+        class="snow-toggle-btn"
+        id="snow-toggle-btn"
+        aria-pressed="false"
+        title="Toggle gentle snow"
+      >❄ Snow</button>
+    </div>
+
+    <div class="now-player-box">
+      <!-- Uses "play.jpg" when playing (|| icon) and "pause.jpg" when paused (▶ icon) -->
+      <img id="now-playing-img" src="pause.jpg" alt="Now Playing: December by Ariana Grande" class="now-playing-img">
+      <button
+        type="button"
+        class="card-toggle-hotspot"
+        id="card-toggle-hotspot"
+        aria-label="Play or pause music"
+        title="Play / Pause"
+      ></button>
+    </div>
   </div>
 
   <!-- Kitten photo in the top-right corner -->
-  <img src="kittens.jpg" alt="Two cute kittens wearing red Santa outfits" class="corner-kittens">
+  <img src="kittens.jpg" alt="Two cute kittens wearing red Santa outfits" class="corner-kittens" id="corner-kittens">
 
   <!-- Christmas tree with Nerea's favourite actors in the bottom-left corner -->
   <img
     src="tree.jpg"
     alt="Christmas tree made with favourite actors"
     class="corner-tree"
+    id="corner-tree"
     onerror="this.style.display='none';"
   >
 
-  <div class="scene">
+  <!-- Top-flap beige (#d6b88d) card intro styled like the letter card border -->
+  <div class="intro-gate" id="intro-gate">
+    <p class="intro-await" id="intro-await">Something special is waiting for you...</p>
+    <div class="santa-question-wrap" id="santa-question-wrap">
+      <p class="santa-question">
+        <span class="santa-speaker">IZABELLA CLAUS:</span>
+        Before I hand this over, I have one question. Nerea... were you naughty or nice this year? Choose wisely.
+      </p>
+      <div class="choice-row">
+        <button type="button" class="tick-choice" id="naughty-btn" data-choice="naughty">
+          <span class="tick-box" aria-hidden="true"></span>
+          <span>Naughty</span>
+        </button>
+        <button type="button" class="tick-choice" id="nice-btn" data-choice="nice">
+          <span class="tick-box" aria-hidden="true"></span>
+          <span>Nice</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="scene">
     <div class="envelope" id="envelope">
       <div class="envelope-flap"></div>
 
       <!-- Card sits inside the envelope and slides out -->
       <div class="letter-card" id="letter-card">
         <div class="letter-content">
-          <h1>Merry Christmas, Nerea!</h1>
-          <p>I know today isn’t going to feel the same after losing your nana, and I’m incredibly sorry you have to go through that. I spent a few weeks learning how to make this website because even though we haven't met in person, I didn’t want the distance to stop me from giving you a proper card.</p>
-          <p>You’re a beautiful girl, Nerea with such a big heart. You're so immensely funny and such a sweetheart, I can only imagine how nice and fulfilling it must be to be around a person like you. I love how you’re always there for me whenever I yap about stupid shit and we can talk about dumb things and laugh all the time. You always have the funniest responses and perfect sticker choices. I just know you’re going to make the absolute best teacher next year.</p>
-          <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you. I’m forever thankful that you’re in my life. I hope today treats you gently, Merry Christmas Nerea, I love you so much!</p>
+          <h1>Merry Christmas, Nere!</h1>
+          <p class="verdict-note" id="verdict-note"></p>
+          <p>I know today isn’t going to feel the same after losing your nana, and I’m so incredibly sorry you have to go through that. I know she’d be so proud of the perfect, lovely angel you are, just like I am. I spent a few weeks learning how to code to make this website because even though we haven't met in person, I didn’t want the distance to stop me from giving you a proper card. Maybe one day I hope I can give you an actual gift :)</p>
+          <p>You’re a beautiful girl, Nere, with such a big heart. You're so immensely funny and such a sweetheart, I can only imagine how nice and fulfilling it must be to be around a person like you. Thank you for always being there for me, even when I’m yapping about stupid shit, I love how we can always talk about dumb things and laugh all the time. You always have the funniest responses and perfect sticker choices, it’s crazy how naturally you’ve become one of my favourite people to talk to. I get emotional thinking about you becoming a teacher next year because I just know you’re going to be the absolute best, any kids who get you are so so lucky.</p>
+          <p>Also, I haven't forgotten about the watch list you gave me… I promise I'm going to get to it soon (assuming I won't get distracted half way)🤗</p>
+          <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you, bubba. I’m forever thankful that you’re in my life. I hope today treats you gently and I hope this cheers you up even just a little. Merry Christmas Nere,
+          <p>Te quiero!💞</p>
           <div class="card-footer-area">
             <img src="aritree.jpg" alt="Ariana Grande wearing a Christmas tree headpiece" class="ari-tree-img">
             <div class="signoff-center">
               <div class="signature">Love, Izabella</div>
               <button class="back-btn" id="back-btn">← back</button>
             </div>
-            <div class="footer-spacer"></div>
+            <img src="grinch.jpg" alt="Grinch in a red outfit" class="grinch-img">
           </div>
         </div>
       </div>
@@ -592,7 +1127,8 @@
       <div class="envelope-front">
         <h1>For: Nerea </h1>
         <div class="prompt-fade" id="open-prompt">
-          <button id="open-btn">click here :)</button>
+          <button id="open-btn">open me</button>
+          <button type="button" class="envelope-back-btn" id="envelope-back-btn">← back</button>
         </div>
       </div>
     </div>
@@ -600,6 +1136,19 @@
 
   <script>
     const confettiLayer = document.getElementById("confetti-layer");
+    const snowLayer = document.getElementById("snow-layer");
+    const snowToggleBtn = document.getElementById("snow-toggle-btn");
+    const dockControlsStack = document.getElementById("dock-controls-stack");
+    const speedDialBox = document.getElementById("speed-dial-box");
+    const dialTrack = document.getElementById("dial-track");
+    const dialKnob = document.getElementById("dial-knob");
+    const dialReadout = document.getElementById("dial-readout");
+    const pickupBubble = document.getElementById("pickup-bubble");
+    const clickMePool = document.getElementById("click-me-pool");
+    const cornerTree = document.getElementById("corner-tree");
+    const cornerKittens = document.getElementById("corner-kittens");
+    const audioDock = document.querySelector(".audio-dock");
+
     const stickerFiles = [
       "sticker1.jpg",
       "sticker2.jpg",
@@ -610,6 +1159,484 @@
       "sticker7.jpg",
       "sticker8.jpg"
     ];
+
+    const christmasPickupLines = [
+      "Call me a Christmas gift—because I'm already wrapped up in you.",
+      "You and my Christmas tree topper have something in common—you're both angels.",
+      "Are you the Grinch? Because you've stolen my heart this Christmas.",
+      "Did you know you and the Christmas lights have something in common? You both light up the room.",
+      "Who needs tinsel when you have a sparkling smile like that?",
+      "Let's rock around the Christmas tree together.",
+      "This year, the only present I want is your presence.",
+      "The secret's out. I'm crazy fir you!",
+      "You've given me the best present of the season—this huge smile on my face.",
+      "The tree may be fake, but this connection isn't.",
+      "Call me a snowman—because I'm melting in your warmth!",
+      "That star on top of the Christmas tree has nothing on your glow.",
+      "In the words of Mariah Carey: All I want for Christmas is you!",
+      "You must be made of tinsel—because you light up every room you're in.",
+      "I just told Santa not to bother with Christmas gifts this year—because nothing can top seeing you.",
+      "Santa promised me something spectacular for Christmas—he must have meant you.",
+      "I'm going chestnuts over you!",
+      "Call me an ornament—because I'm hanging on your every word.",
+      "I'm fa-la-la-la-la-ing for you!",
+      "Are you a Christmas tree? Because I'm really pining fir you.",
+      "I think we're orna-meant to be.",
+      "This thing we have is really be-yule-tiful.",
+      "The chemis-tree between us is undeniable.",
+      "Call me Rudolph because you just sleighed me.",
+      "Are you made of holly? Because you've got me feeling berry merry."
+    ];
+
+    const MAX_ACTIVE_CLICK_ME = 2;
+    const CLICK_ME_CHECK_INTERVAL_MS = 6500;
+    const MIN_SPEED = 0.25;
+    const MAX_SPEED = 2.2;
+
+    let sprinkleSpeedMultiplier = 0.7;
+    let clickPromptActive = false;
+    let activePromptEntries = [];
+    let promptCycleInterval = null;
+    let lastSpawnTimestamp = 0;
+    let bubbleTargetSprinkleEl = null;
+    let bubbleTimeout = null;
+    let lastLineIdx = -1;
+    let followRafId = null;
+
+    function syncEagerStickerHighlights() {
+      const activeSet = new Set(activePromptEntries.map((entry) => entry.sprinkleEl));
+      confettiLayer.querySelectorAll(".sticker-confetti").forEach((el) => {
+        el.classList.toggle("eager-sticker", activeSet.has(el));
+      });
+    }
+
+    function clearAllClickMePrompts() {
+      activePromptEntries.forEach((entry) => {
+        if (entry.badgeEl && entry.badgeEl.isConnected) {
+          entry.badgeEl.remove();
+        }
+      });
+      activePromptEntries = [];
+      clickMePool.innerHTML = "";
+      syncEagerStickerHighlights();
+    }
+
+    function removePromptEntry(entry) {
+      if (entry.badgeEl && entry.badgeEl.isConnected) {
+        entry.badgeEl.remove();
+      }
+      activePromptEntries = activePromptEntries.filter((item) => item !== entry);
+      syncEagerStickerHighlights();
+    }
+
+    function syncDockOrderBySize() {
+      const dialRect = speedDialBox.getBoundingClientRect();
+      const snowRect = snowToggleBtn.getBoundingClientRect();
+      const dialArea = dialRect.width * dialRect.height;
+      const snowArea = snowRect.width * snowRect.height;
+
+      // Keep the larger control just above the Now Playing card and the smaller one above it
+      if (dialArea > snowArea) {
+        if (dockControlsStack.firstElementChild !== snowToggleBtn) {
+          dockControlsStack.appendChild(speedDialBox);
+          dockControlsStack.insertBefore(snowToggleBtn, speedDialBox);
+        }
+      } else {
+        if (dockControlsStack.firstElementChild !== speedDialBox) {
+          dockControlsStack.appendChild(snowToggleBtn);
+          dockControlsStack.insertBefore(speedDialBox, snowToggleBtn);
+        }
+      }
+    }
+
+    function updateDialKnobPosition() {
+      const trackRect = dialTrack.getBoundingClientRect();
+      const knobWidth = dialKnob.offsetWidth || 16;
+      const usableWidth = Math.max(1, trackRect.width - knobWidth);
+      const ratio = (sprinkleSpeedMultiplier - MIN_SPEED) / (MAX_SPEED - MIN_SPEED);
+      const clampedRatio = Math.max(0, Math.min(1, ratio));
+      const leftPx = knobWidth / 2 + clampedRatio * usableWidth;
+      dialKnob.style.left = `${leftPx}px`;
+      dialTrack.setAttribute("aria-valuenow", sprinkleSpeedMultiplier.toFixed(2));
+      dialReadout.textContent = `${sprinkleSpeedMultiplier.toFixed(2)}x`;
+    }
+
+    function applySprinkleSpeed() {
+      const stickers = confettiLayer.querySelectorAll(".sticker-confetti");
+      stickers.forEach((img) => {
+        const baseDur = parseFloat(img.dataset.baseDuration || "18");
+        const phase = parseFloat(img.dataset.phase || "0");
+        const nextDur = baseDur / sprinkleSpeedMultiplier;
+        img.style.animationDuration = `${nextDur.toFixed(2)}s`;
+        img.style.animationDelay = `${(-(phase * nextDur)).toFixed(2)}s`;
+      });
+      updateDialKnobPosition();
+    }
+
+    function setSpeedFromClientX(clientX) {
+      const trackRect = dialTrack.getBoundingClientRect();
+      const knobWidth = dialKnob.offsetWidth || 16;
+      const minX = trackRect.left + knobWidth / 2;
+      const maxX = Math.max(minX + 1, trackRect.right - knobWidth / 2);
+      const ratio = Math.max(0, Math.min(1, (clientX - minX) / (maxX - minX)));
+      const stepped = Math.round((MIN_SPEED + ratio * (MAX_SPEED - MIN_SPEED)) * 20) / 20;
+      sprinkleSpeedMultiplier = Math.max(MIN_SPEED, Math.min(MAX_SPEED, stepped));
+      applySprinkleSpeed();
+    }
+
+    let isDraggingKnob = false;
+
+    dialKnob.addEventListener("pointerdown", (event) => {
+      event.stopPropagation();
+      isDraggingKnob = true;
+      dialKnob.classList.add("dragging");
+      dialKnob.setPointerCapture(event.pointerId);
+      setSpeedFromClientX(event.clientX);
+    });
+
+    dialKnob.addEventListener("pointermove", (event) => {
+      if (!isDraggingKnob) return;
+      setSpeedFromClientX(event.clientX);
+    });
+
+    dialKnob.addEventListener("pointerup", () => {
+      if (!isDraggingKnob) return;
+      isDraggingKnob = false;
+      dialKnob.classList.remove("dragging");
+    });
+
+    dialTrack.addEventListener("pointerdown", (event) => {
+      event.stopPropagation();
+      setSpeedFromClientX(event.clientX);
+    });
+
+    dialTrack.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+        event.preventDefault();
+        sprinkleSpeedMultiplier = Math.max(MIN_SPEED, +(sprinkleSpeedMultiplier - 0.1).toFixed(2));
+        applySprinkleSpeed();
+      } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+        event.preventDefault();
+        sprinkleSpeedMultiplier = Math.min(MAX_SPEED, +(sprinkleSpeedMultiplier + 0.1).toFixed(2));
+        applySprinkleSpeed();
+      }
+    });
+
+    function rectsOverlap(a, b, pad = 12) {
+      return !(
+        a.right + pad < b.left ||
+        a.left - pad > b.right ||
+        a.bottom + pad < b.top ||
+        a.top - pad > b.bottom
+      );
+    }
+
+    function getObstacleRects() {
+      const obstacles = [];
+      if (cornerTree && cornerTree.offsetParent !== null && getComputedStyle(cornerTree).display !== "none") {
+        obstacles.push(cornerTree.getBoundingClientRect());
+      }
+      if (cornerKittens && cornerKittens.offsetParent !== null) {
+        obstacles.push(cornerKittens.getBoundingClientRect());
+      }
+      if (audioDock && audioDock.offsetParent !== null) {
+        obstacles.push(audioDock.getBoundingClientRect());
+      }
+      const introEl = document.getElementById("intro-gate");
+      if (introEl && !introEl.classList.contains("hidden")) {
+        obstacles.push(introEl.getBoundingClientRect());
+      }
+      const sceneEl = document.getElementById("scene");
+      if (sceneEl && sceneEl.classList.contains("active")) {
+        obstacles.push(sceneEl.getBoundingClientRect());
+      }
+      return obstacles;
+    }
+
+    function isSprinkleInOpenSpace(el) {
+      if (!el || !el.isConnected) return false;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (rect.top < 12 || rect.bottom > vh - 16 || rect.left < 18 || rect.right > vw - 18) {
+        return false;
+      }
+
+      const obstacles = getObstacleRects();
+      for (const obs of obstacles) {
+        if (rectsOverlap(rect, obs, 12)) {
+          return false;
+        }
+      }
+
+      const badgeBox = {
+        left: rect.left + rect.width / 2 - 46,
+        right: rect.left + rect.width / 2 + 46,
+        top: rect.top - 36,
+        bottom: rect.top
+      };
+      for (const obs of obstacles) {
+        if (rectsOverlap(badgeBox, obs, 6)) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function isNearBottom(el) {
+      if (!el || !el.isConnected) return true;
+      const rect = el.getBoundingClientRect();
+      return rect.bottom >= window.innerHeight * 0.82;
+    }
+
+    function isFarFromExistingPrompts(candidateEl, existingEntries) {
+      const cRect = candidateEl.getBoundingClientRect();
+      const cCenterX = cRect.left + cRect.width / 2;
+      const cCenterY = cRect.top + cRect.height / 2;
+      const minDistX = Math.max(170, window.innerWidth * 0.24);
+      const minDistY = Math.max(150, window.innerHeight * 0.24);
+
+      for (const entry of existingEntries) {
+        if (!entry.sprinkleEl || !entry.sprinkleEl.isConnected) continue;
+        const eRect = entry.sprinkleEl.getBoundingClientRect();
+        const eCenterX = eRect.left + eRect.width / 2;
+        const eCenterY = eRect.top + eRect.height / 2;
+        if (Math.abs(cCenterX - eCenterX) < minDistX && Math.abs(cCenterY - eCenterY) < minDistY) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function positionFloatingElAboveSprinkle(el, sprinkleEl, marginX = 140) {
+      if (!sprinkleEl || !sprinkleEl.isConnected) return false;
+      const rect = sprinkleEl.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+
+      const centerX = rect.left + rect.width / 2;
+      const topY = rect.top;
+
+      if (topY < 16 || topY > window.innerHeight - 10) {
+        return false;
+      }
+
+      const clampedX = Math.max(marginX, Math.min(window.innerWidth - marginX, centerX));
+      const clampedY = Math.max(36, Math.min(window.innerHeight - 10, topY));
+
+      el.style.left = `${clampedX}px`;
+      el.style.top = `${clampedY}px`;
+      return true;
+    }
+
+    function spawnSingleClickMePrompt(extraAvoidEntries = []) {
+      if (!clickPromptActive) return false;
+      if (activePromptEntries.length >= MAX_ACTIVE_CLICK_ME) return false;
+
+      const blockedEls = new Set([
+        ...activePromptEntries.map((entry) => entry.sprinkleEl),
+        ...extraAvoidEntries.map((entry) => entry.sprinkleEl)
+      ]);
+      const allSprinkles = Array.from(confettiLayer.querySelectorAll(".sticker-confetti"));
+      const avoidList = [...activePromptEntries, ...extraAvoidEntries];
+
+      const candidatePools = [
+        allSprinkles.filter((el) => {
+          if (blockedEls.has(el) || !isSprinkleInOpenSpace(el) || isNearBottom(el)) return false;
+          const rect = el.getBoundingClientRect();
+          return rect.top <= 190 && isFarFromExistingPrompts(el, avoidList);
+        }),
+        allSprinkles.filter((el) => {
+          if (blockedEls.has(el) || !isSprinkleInOpenSpace(el) || isNearBottom(el)) return false;
+          return isFarFromExistingPrompts(el, avoidList);
+        }),
+        allSprinkles.filter((el) => {
+          if (blockedEls.has(el) || !isSprinkleInOpenSpace(el) || isNearBottom(el)) return false;
+          return true;
+        })
+      ];
+
+      let chosen = null;
+      for (const pool of candidatePools) {
+        if (pool.length > 0) {
+          pool.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+          const topSlice = pool.slice(0, Math.min(3, pool.length));
+          chosen = topSlice[Math.floor(Math.random() * topSlice.length)];
+          break;
+        }
+      }
+
+      if (!chosen) return false;
+
+      const badgeEl = document.createElement("div");
+      badgeEl.className = "click-me-badge";
+      badgeEl.textContent = "click me!";
+      clickMePool.appendChild(badgeEl);
+
+      if (positionFloatingElAboveSprinkle(badgeEl, chosen, 76)) {
+        badgeEl.classList.add("visible");
+      }
+
+      activePromptEntries.push({ sprinkleEl: chosen, badgeEl });
+      lastSpawnTimestamp = performance.now();
+      syncEagerStickerHighlights();
+      return true;
+    }
+
+    function replenishClickMePrompts() {
+      if (!clickPromptActive) return;
+
+      const stillFalling = [];
+      let removedAny = false;
+      for (const entry of activePromptEntries) {
+        if (!entry.sprinkleEl || !entry.sprinkleEl.isConnected || entry.sprinkleEl.getBoundingClientRect().bottom >= window.innerHeight - 16) {
+          if (entry.badgeEl && entry.badgeEl.isConnected) entry.badgeEl.remove();
+          removedAny = true;
+        } else {
+          stillFalling.push(entry);
+        }
+      }
+      if (removedAny) {
+        activePromptEntries = stillFalling;
+        syncEagerStickerHighlights();
+      }
+
+      if (activePromptEntries.length >= MAX_ACTIVE_CLICK_ME) return;
+
+      const nearBottomEntries = activePromptEntries.filter((entry) => isNearBottom(entry.sprinkleEl));
+      const nonNearBottomEntries = activePromptEntries.filter((entry) => !isNearBottom(entry.sprinkleEl));
+
+      if (activePromptEntries.length > 0 && nearBottomEntries.length === activePromptEntries.length) {
+        const oldEntries = [...activePromptEntries];
+        clearAllClickMePrompts();
+        spawnSingleClickMePrompt(oldEntries);
+        spawnSingleClickMePrompt(oldEntries);
+        return;
+      }
+
+      if (nearBottomEntries.length > 0) {
+        for (const nearEntry of nearBottomEntries) {
+          removePromptEntry(nearEntry);
+        }
+        const needed = MAX_ACTIVE_CLICK_ME - activePromptEntries.length;
+        for (let i = 0; i < needed; i++) {
+          spawnSingleClickMePrompt(nonNearBottomEntries);
+        }
+        return;
+      }
+
+      const needed = MAX_ACTIVE_CLICK_ME - activePromptEntries.length;
+      for (let i = 0; i < needed; i++) {
+        spawnSingleClickMePrompt();
+      }
+    }
+
+    function updateFloatingOverlays() {
+      if (bubbleTargetSprinkleEl && pickupBubble.classList.contains("visible")) {
+        const stillVisible = positionFloatingElAboveSprinkle(pickupBubble, bubbleTargetSprinkleEl, 150);
+        if (!stillVisible) {
+          pickupBubble.classList.remove("visible");
+          bubbleTargetSprinkleEl = null;
+        }
+      }
+
+      if (clickPromptActive) {
+        const remaining = [];
+        let changed = false;
+
+        for (const entry of activePromptEntries) {
+          const { sprinkleEl, badgeEl } = entry;
+          if (!sprinkleEl || !sprinkleEl.isConnected) {
+            if (badgeEl && badgeEl.isConnected) badgeEl.remove();
+            changed = true;
+            continue;
+          }
+
+          const rect = sprinkleEl.getBoundingClientRect();
+          const reachedBottom = rect.bottom >= window.innerHeight - 16;
+          if (reachedBottom) {
+            if (badgeEl && badgeEl.isConnected) badgeEl.remove();
+            changed = true;
+            continue;
+          }
+
+          if (isSprinkleInOpenSpace(sprinkleEl) && positionFloatingElAboveSprinkle(badgeEl, sprinkleEl, 76)) {
+            badgeEl.classList.add("visible");
+          } else {
+            badgeEl.classList.remove("visible");
+          }
+          remaining.push(entry);
+        }
+
+        if (changed) {
+          activePromptEntries = remaining;
+          syncEagerStickerHighlights();
+        }
+
+        const now = performance.now();
+        const hasNearBottom = activePromptEntries.some((entry) => isNearBottom(entry.sprinkleEl));
+        const cooldownElapsed = now - lastSpawnTimestamp >= CLICK_ME_CHECK_INTERVAL_MS;
+
+        if (activePromptEntries.length < MAX_ACTIVE_CLICK_ME && (hasNearBottom || cooldownElapsed)) {
+          replenishClickMePrompts();
+        }
+      }
+
+      followRafId = requestAnimationFrame(updateFloatingOverlays);
+    }
+
+    function startClickMePromptAfterQuestion() {
+      clickPromptActive = true;
+      clearInterval(promptCycleInterval);
+      promptCycleInterval = null;
+      clearAllClickMePrompts();
+
+      spawnSingleClickMePrompt();
+      spawnSingleClickMePrompt();
+
+      promptCycleInterval = setInterval(() => {
+        if (!clickPromptActive) {
+          clearInterval(promptCycleInterval);
+          promptCycleInterval = null;
+          return;
+        }
+        replenishClickMePrompts();
+      }, CLICK_ME_CHECK_INTERVAL_MS);
+    }
+
+    function showPickupBubbleForSprinkle(sprinkleEl) {
+      const matchedEntry = activePromptEntries.find((entry) => entry.sprinkleEl === sprinkleEl);
+      if (matchedEntry) {
+        removePromptEntry(matchedEntry);
+        const cooldownElapsed = performance.now() - lastSpawnTimestamp >= CLICK_ME_CHECK_INTERVAL_MS;
+        if (cooldownElapsed) {
+          spawnSingleClickMePrompt();
+        }
+      }
+
+      let nextIdx = Math.floor(Math.random() * christmasPickupLines.length);
+      if (christmasPickupLines.length > 1 && nextIdx === lastLineIdx) {
+        nextIdx = (nextIdx + 1) % christmasPickupLines.length;
+      }
+      lastLineIdx = nextIdx;
+
+      bubbleTargetSprinkleEl = sprinkleEl;
+      pickupBubble.textContent = `“${christmasPickupLines[nextIdx]}”`;
+      positionFloatingElAboveSprinkle(pickupBubble, bubbleTargetSprinkleEl, 150);
+
+      pickupBubble.classList.remove("visible");
+      void pickupBubble.offsetWidth;
+      pickupBubble.classList.add("visible");
+
+      clearTimeout(bubbleTimeout);
+      bubbleTimeout = setTimeout(() => {
+        pickupBubble.classList.remove("visible");
+        bubbleTargetSprinkleEl = null;
+      }, 3600);
+    }
 
     function buildShuffledStickerQueue(total) {
       const queue = [];
@@ -643,6 +1670,7 @@
       }
 
       confettiLayer.innerHTML = "";
+      clearAllClickMePrompts();
 
       for (let i = 0; i < count; i++) {
         const img = document.createElement("img");
@@ -653,36 +1681,98 @@
         const jitterPct = (Math.random() - 0.5) * laneWidthPct * 0.45;
         const leftPct = Math.max(2, Math.min(93, laneCenterPct + jitterPct));
 
-        const duration = 11 + Math.random() * 6;
-        const delay = -(phaseOffsets[i] * duration);
+        const baseDuration = 16 + Math.random() * 8;
+        const phase = phaseOffsets[i];
+        const effectiveDuration = baseDuration / sprinkleSpeedMultiplier;
+        const delay = -(phase * effectiveDuration);
         const startRot = Math.floor(-14 + Math.random() * 10);
         const midRot = Math.floor(-8 + Math.random() * 16);
         const endRot = Math.floor(-14 + Math.random() * 24);
         const sway = Math.floor((Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 8));
 
         img.src = stickers[i];
-        img.alt = "";
+        img.alt = "Christmas sticker sprinkle";
         img.className = "sticker-confetti";
+        img.dataset.baseDuration = baseDuration.toFixed(2);
+        img.dataset.phase = phase.toFixed(4);
         img.style.width = `${size}px`;
         img.style.height = `${size}px`;
         img.style.left = `${leftPct}%`;
-        img.style.animationDuration = `${duration.toFixed(2)}s`;
+        img.style.animationDuration = `${effectiveDuration.toFixed(2)}s`;
         img.style.animationDelay = `${delay.toFixed(2)}s`;
         img.style.setProperty("--start-rot", `${startRot}deg`);
         img.style.setProperty("--mid-rot", `${midRot}deg`);
         img.style.setProperty("--end-rot", `${endRot}deg`);
         img.style.setProperty("--sway", `${sway}px`);
 
+        img.addEventListener("click", (event) => {
+          event.stopPropagation();
+          showPickupBubbleForSprinkle(img);
+        });
+
         confettiLayer.appendChild(img);
       }
     }
 
-    createStickerConfetti();
-    window.addEventListener("resize", createStickerConfetti);
+    function createSnowflakes() {
+      const isMobile = window.innerWidth <= 600;
+      const flakeCount = isMobile ? 28 : 48;
+      snowLayer.innerHTML = "";
 
+      for (let i = 0; i < flakeCount; i++) {
+        const flake = document.createElement("span");
+        const size = 3 + Math.random() * 4.5;
+        const leftPct = Math.random() * 100;
+        const duration = 9 + Math.random() * 8;
+        const delay = -(Math.random() * duration);
+        const drift = Math.floor((Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 18));
+
+        flake.className = "snowflake";
+        flake.style.width = `${size.toFixed(1)}px`;
+        flake.style.height = `${size.toFixed(1)}px`;
+        flake.style.left = `${leftPct.toFixed(2)}%`;
+        flake.style.animationDuration = `${duration.toFixed(2)}s`;
+        flake.style.animationDelay = `${delay.toFixed(2)}s`;
+        flake.style.setProperty("--snow-drift", `${drift}px`);
+
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    let snowEnabled = false;
+    snowToggleBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      snowEnabled = !snowEnabled;
+      snowLayer.classList.toggle("active", snowEnabled);
+      snowToggleBtn.classList.toggle("is-on", snowEnabled);
+      snowToggleBtn.setAttribute("aria-pressed", String(snowEnabled));
+      syncDockOrderBySize();
+    });
+
+    syncDockOrderBySize();
+    updateDialKnobPosition();
+    createStickerConfetti();
+    createSnowflakes();
+    followRafId = requestAnimationFrame(updateFloatingOverlays);
+
+    window.addEventListener("resize", () => {
+      syncDockOrderBySize();
+      updateDialKnobPosition();
+      createStickerConfetti();
+      createSnowflakes();
+    });
+
+    const introGate = document.getElementById("intro-gate");
+    const introAwait = document.getElementById("intro-await");
+    const santaQuestionWrap = document.getElementById("santa-question-wrap");
+    const naughtyBtn = document.getElementById("naughty-btn");
+    const niceBtn = document.getElementById("nice-btn");
+    const verdictNote = document.getElementById("verdict-note");
+    const scene = document.getElementById("scene");
     const openPrompt = document.getElementById("open-prompt");
     const openBtn = document.getElementById("open-btn");
     const envelope = document.getElementById("envelope");
+    const envelopeBackBtn = document.getElementById("envelope-back-btn");
     const backBtn = document.getElementById("back-btn");
     const bgMusic = document.getElementById("bg-music");
     const nowPlayingImg = document.getElementById("now-playing-img");
@@ -695,7 +1785,6 @@
       toggleHotspot.setAttribute("aria-label", isPaused ? "Play music" : "Pause music");
       toggleHotspot.setAttribute("title", isPaused ? "Play" : "Pause");
 
-      // Show "play.jpg" (pause icon) when playing; show "pause.jpg" (play icon) when paused
       const targetSrc = isPaused ? "pause.jpg" : "play.jpg";
       if (!nowPlayingImg.getAttribute("src").endsWith(targetSrc)) {
         nowPlayingImg.style.opacity = "0.75";
@@ -736,15 +1825,95 @@
     bgMusic.addEventListener("pause", syncCardState);
     toggleHotspot.addEventListener("click", toggleMusic);
 
+    let questionTimer = null;
+    let promptTimer = null;
+
+    function revealIntroSequence() {
+      clearTimeout(questionTimer);
+      introAwait.classList.remove("visible");
+      santaQuestionWrap.classList.remove("visible");
+
+      setTimeout(() => {
+        introAwait.classList.add("visible");
+      }, 250);
+
+      questionTimer = setTimeout(() => {
+        santaQuestionWrap.classList.add("visible");
+      }, 2150);
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       syncCardState();
       playMusic();
+      revealIntroSequence();
+      syncDockOrderBySize();
+      updateDialKnobPosition();
     });
     playMusic();
 
-    setTimeout(() => {
-      openPrompt.classList.add("visible");
-    }, 1200);
+    let choiceLocked = false;
+
+    function handleSantaChoice(choice, clickedBtn) {
+      if (choiceLocked) return;
+      choiceLocked = true;
+
+      clickedBtn.classList.add("checked");
+      clickedBtn.querySelector(".tick-box").textContent = "✓";
+
+      if (choice === "naughty") {
+        verdictNote.textContent = "I see you've chosen 'Naughty'... lucky for you, I forgive easily (and yes, I can take it back)";
+      } else {
+        verdictNote.textContent = "Not at all surprised you clicked 'Nice' (maybe just a little), either way, you earnt this";
+      }
+
+      setTimeout(() => {
+        introGate.classList.add("hidden");
+        scene.classList.remove("active");
+        void scene.offsetWidth;
+        scene.classList.add("active");
+
+        startClickMePromptAfterQuestion();
+
+        clearTimeout(promptTimer);
+        openPrompt.classList.remove("visible");
+        promptTimer = setTimeout(() => {
+          openPrompt.classList.add("visible");
+        }, 1700);
+      }, 420);
+    }
+
+    naughtyBtn.addEventListener("click", () => {
+      playMusic();
+      handleSantaChoice("naughty", naughtyBtn);
+    });
+
+    niceBtn.addEventListener("click", () => {
+      playMusic();
+      handleSantaChoice("nice", niceBtn);
+    });
+
+    envelopeBackBtn.addEventListener("click", () => {
+      clearTimeout(promptTimer);
+      clearInterval(promptCycleInterval);
+      promptCycleInterval = null;
+      clickPromptActive = false;
+      clearAllClickMePrompts();
+
+      envelope.classList.remove("pulled");
+      envelope.classList.remove("opening");
+      openPrompt.classList.remove("visible");
+      scene.classList.remove("active");
+
+      choiceLocked = false;
+      [naughtyBtn, niceBtn].forEach((btn) => {
+        btn.classList.remove("checked");
+        btn.querySelector(".tick-box").textContent = "";
+      });
+
+      introGate.classList.remove("hidden");
+      introAwait.classList.add("visible");
+      santaQuestionWrap.classList.add("visible");
+    });
 
     openBtn.addEventListener("click", () => {
       playMusic();
