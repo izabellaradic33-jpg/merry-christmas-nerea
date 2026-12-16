@@ -60,18 +60,22 @@
       transform: translateY(125px);
     }
 
-    /* Transparent card wrapper so card.jpg itself acts as the card */
+    /* Cream card with matching cream lace border around the outside */
     .letter-card {
       position: absolute;
-      left: 10px;
-      right: 10px;
+      left: 14px;
+      right: 14px;
       bottom: 12px;
       height: 230px;
-      background: transparent;
+      background-color: #faf4e8;
       color: #2b2118;
-      border: none;
-      box-shadow: none;
-      padding: 0;
+      border-radius: 14px;
+      border: 14px solid transparent;
+      border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23faf4e8' stroke='%23dfd0b4' stroke-width='1'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Ccircle cx='30' cy='10' r='8'/%3E%3Ccircle cx='50' cy='10' r='8'/%3E%3Ccircle cx='10' cy='50' r='8'/%3E%3Ccircle cx='30' cy='50' r='8'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3Ccircle cx='10' cy='30' r='8'/%3E%3Ccircle cx='50' cy='30' r='8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23d4c2a1' stroke-width='1' stroke-dasharray='2,2'%3E%3Ccircle cx='10' cy='10' r='4.5'/%3E%3Ccircle cx='30' cy='10' r='4.5'/%3E%3Ccircle cx='50' cy='10' r='4.5'/%3E%3Ccircle cx='10' cy='50' r='4.5'/%3E%3Ccircle cx='30' cy='50' r='4.5'/%3E%3Ccircle cx='50' cy='50' r='4.5'/%3E%3Ccircle cx='10' cy='30' r='4.5'/%3E%3Ccircle cx='50' cy='30' r='4.5'/%3E%3C/g%3E%3Crect x='14' y='14' width='32' height='32' fill='%23faf4e8'/%3E%3C/svg%3E");
+      border-image-slice: 16 fill;
+      border-image-repeat: round;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+      padding: 14px 16px;
       text-align: center;
       box-sizing: border-box;
       z-index: 2;
@@ -87,6 +91,16 @@
       align-items: center;
     }
 
+    /* Delicate inner lace stitching line */
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1.5px dotted #cbb894;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
     .envelope.opening .letter-card {
       opacity: 1;
     }
@@ -100,64 +114,67 @@
       z-index: 6;
     }
 
-    /* Scrollable container holding card.jpg and the text on top */
-    .letter-scroll {
+    .letter-content {
       position: relative;
-      width: 100%;
-      max-height: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
       opacity: 0;
       transition: opacity 0.45s ease 0.35s;
-      border-radius: 12px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+      max-height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 10px 6px 8px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
-    .envelope.pulled .letter-scroll {
+    .envelope.pulled .letter-content {
       opacity: 1;
     }
 
-    .card-bg-img {
-      display: block;
-      width: 116%;
-      margin-left: -8%;
-      height: auto;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .letter-content {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 13% 14% 24%;
-      box-sizing: border-box;
-      text-shadow: 0 1px 2px rgba(250, 244, 232, 0.9);
-    }
-
-    .letter-content h1 {
+    .letter-card h1 {
       color: #143628;
-      margin: 0 0 10px;
-      font-size: 21px;
+      margin: 2px 0 10px;
+      font-size: 22px;
     }
 
-    .letter-content p {
+    .letter-card p {
       margin: 0 0 10px;
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: 14.5px;
+      line-height: 1.48;
     }
 
-    .letter-content p:last-of-type {
+    .letter-card p:last-of-type {
       margin-bottom: 0;
     }
 
-    .signoff-area {
-      margin-top: 14px;
+    .card-footer-area {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ari-tree-img {
+      display: block;
+      width: 135px;
+      height: 165px;
+      object-fit: contain;
+      object-position: left bottom;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      flex-shrink: 0;
+      margin-left: -4px;
+      margin-bottom: -4px;
+    }
+
+    .signoff-center {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6px;
     }
 
     .signature {
@@ -165,7 +182,12 @@
       color: #8b1e24;
       font-weight: bold;
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
+    }
+
+    .footer-spacer {
+      width: 135px;
+      flex-shrink: 0;
     }
 
     /* Left & right angled side folds */
@@ -270,7 +292,7 @@
     }
 
     .back-btn {
-      background-color: rgba(250, 244, 232, 0.9);
+      background-color: transparent;
       color: #6b5847;
       border: 1.5px solid #c8a96e;
       padding: 5px 16px;
@@ -387,10 +409,12 @@
       }
 
       .letter-card {
-        left: 6px;
-        right: 6px;
+        left: 8px;
+        right: 8px;
         bottom: 10px;
         height: 195px;
+        border-width: 11px;
+        padding: 10px 10px;
       }
 
       .envelope.pulled .letter-card {
@@ -398,27 +422,36 @@
         height: min(46dvh, 360px);
       }
 
-      .card-bg-img {
-        width: 122%;
-        margin-left: -11%;
-      }
-
       .letter-content {
-        padding: 13% 13% 24%;
+        padding: 2px 6px 4px;
       }
 
-      .letter-content h1 {
-        font-size: 18px;
+      .letter-card h1 {
+        font-size: 19px;
         margin-bottom: 8px;
       }
 
-      .letter-content p {
-        font-size: 13px;
-        line-height: 1.42;
+      .letter-card p {
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .card-footer-area {
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .ari-tree-img {
+        width: 92px;
+        height: 115px;
+      }
+
+      .footer-spacer {
+        width: 92px;
       }
 
       .signature {
-        font-size: 14.5px;
+        font-size: 15px;
       }
 
       .corner-kittens {
@@ -461,17 +494,18 @@
 
       <!-- Card sits inside the envelope and slides out -->
       <div class="letter-card" id="letter-card">
-        <div class="letter-scroll">
-          <img src="card.jpg" alt="Christmas card with lace border and characters" class="card-bg-img">
-          <div class="letter-content">
-            <h1>Merry Christmas, Nerea!</h1>
-            <p>I know today isn’t going to feel the same after losing your nana, and I’m incredibly sorry you have to go through that. I spent a few weeks learning how to make this website because even though we haven't met in person, I didn’t want the distance to stop me from giving you a proper card.</p>
-            <p>You’re a beautiful girl, Nerea with such a big heart. You're so immensely funny and such a sweetheart, I can only imagine how nice and fulfilling it must be to be around a person like you. I love how you’re always there for me whenever I yap about stupid shit and we can talk about dumb things and laugh all the time. You always have the funniest responses and perfect sticker choices. I just know you’re going to make the absolute best teacher next year.</p>
-            <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you. I’m forever thankful that you’re in my life. I hope today treats you gently, Merry Christmas Nerea, I love you so much!</p>
-            <div class="signoff-area">
+        <div class="letter-content">
+          <h1>Merry Christmas, Nerea!</h1>
+          <p>I know today isn’t going to feel the same after losing your nana, and I’m incredibly sorry you have to go through that. I spent a few weeks learning how to make this website because even though we haven't met in person, I didn’t want the distance to stop me from giving you a proper card.</p>
+          <p>You’re a beautiful girl, Nerea with such a big heart. You're so immensely funny and such a sweetheart, I can only imagine how nice and fulfilling it must be to be around a person like you. I love how you’re always there for me whenever I yap about stupid shit and we can talk about dumb things and laugh all the time. You always have the funniest responses and perfect sticker choices. I just know you’re going to make the absolute best teacher next year.</p>
+          <p>I look forward to our conversations everyday and I love getting to know you. I hope you know I'm always here to cheer you on and I’ll forever support you. I’m forever thankful that you’re in my life. I hope today treats you gently, Merry Christmas Nerea, I love you so much!</p>
+          <div class="card-footer-area">
+            <img src="aritree.jpg" alt="Ariana Grande wearing a Christmas tree headpiece" class="ari-tree-img">
+            <div class="signoff-center">
               <div class="signature">Love, Izabella</div>
               <button class="back-btn" id="back-btn">← back</button>
             </div>
+            <div class="footer-spacer"></div>
           </div>
         </div>
       </div>
