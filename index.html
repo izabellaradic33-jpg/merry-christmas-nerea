@@ -414,17 +414,17 @@
       pointer-events: none;
     }
 
-    /* Upright Christmas tree in the bottom-left corner */
+    /* Bolder upright Christmas tree in the bottom-left corner */
     .corner-tree {
       position: fixed;
       bottom: 16px;
       left: 18px;
       width: auto;
-      max-width: 260px;
-      height: min(62vh, 470px);
+      max-width: 340px;
+      height: min(74vh, 560px);
       object-fit: contain;
       object-position: left bottom;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
       z-index: 1;
       pointer-events: none;
     }
@@ -522,15 +522,15 @@
         bottom: 12px;
         left: 12px;
         width: auto;
-        max-width: 125px;
-        height: min(34dvh, 235px);
+        max-width: 175px;
+        height: min(44dvh, 300px);
       }
 
       .audio-dock {
         bottom: 12px;
         right: 12px;
-        width: calc(100vw - 158px);
-        max-width: 245px;
+        width: calc(100vw - 202px);
+        max-width: 220px;
       }
     }
   </style>
@@ -556,7 +556,12 @@
   <img src="kittens.jpg" alt="Two cute kittens wearing red Santa outfits" class="corner-kittens">
 
   <!-- Christmas tree with Nerea's favourite actors in the bottom-left corner -->
-  <img src="tree.jpg" alt="Christmas tree made with favourite actors" class="corner-tree">
+  <img
+    src="tree.jpg"
+    alt="Christmas tree made with favourite actors"
+    class="corner-tree"
+    onerror="this.style.display='none';"
+  >
 
   <div class="scene">
     <div class="envelope" id="envelope">
