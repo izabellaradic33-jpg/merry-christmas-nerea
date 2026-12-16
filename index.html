@@ -6,7 +6,11 @@
   <title>Merry Christmas, Nerea!</title>
   <style>
     body {
-      background-color: #143628; /* Deep forest green */
+      background-color: #143628; /* Fallback while green.jpg loads */
+      background-image: url("green.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       font-family: Georgia, serif;
       display: flex;
       justify-content: center;
